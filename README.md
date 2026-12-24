@@ -1,55 +1,102 @@
-<p align="center"><img src="docs/images/cover.png" width="100%" alt="PlanPilot 个人工作台，支持 Web、桌面端、iOS 和 Android"></p>
+# PlanPilot · 个人工作台
 
-<p align="center">
-  <a href="https://xyra17.github.io/planpilot/mobile.html"><b>试用手机 App</b></a>　 · 　
-  <a href="docs/AGENT.md"><b>深入了解 Pilo Agent</b></a>　 · 　
-  <a href="https://xyra17.github.io/planpilot/"><b>交互架构图</b></a>　 · 　
-  <a href="#快速启动">快速启动</a>
-</p>
+PlanPilot 把每天的安排和手头的项目放在一起。你可以在电脑上排一周的任务，在手机上记下临时变化，也能请 AI 助手 Pilo 从项目记录里整理一份周报。
 
-# PlanPilot
+比如，下周要交一份客户调研报告。今天先写初稿，明天复核数据。上次访谈里客户最在意什么？还有谁没回消息？打开「客户调研报告」，就能从任务清单翻到访谈纪要和跟进记录。
 
-开完会，先在手机上记下要跟进的事。回到电脑前，打开项目就能接着看相关笔记和日程。要是几项任务撞在一起，可以让 Pilo 查查原因，给出改期建议。具体哪一项挪到哪一天，由你确认。
+[浏览工作台](https://xyra17.github.io/planpilot/)　·　[试用手机 App](https://xyra17.github.io/planpilot/mobile.html)　·　[看看 Pilo 怎么帮忙](#pilo-能帮你做什么)　·　[快速启动](#快速启动)
 
-这个仓库收录了 Web 工作台、后端服务、Electron 桌面端，以及 iOS 和 Android 工程。想先看看用起来怎么样，可以直接打开[手机演示](https://xyra17.github.io/planpilot/mobile.html)，试着加一条待办，再把它改到明天。演示用的是示例数据，刷新就能重来。
+[![今日工作，下午两点写调研报告，三点确认交付时间。右侧可以对照本周每天的任务用时。](docs/images/workspace.png)](https://xyra17.github.io/planpilot/)
 
-## Pilo Agent 如何处理一条请求
+<sub>电脑截图来自本机运行的 PlanPilot Web 工作台，使用访客示例数据。</sub>
 
-> 先查项目风险，再检索验收笔记，把逾期任务重新安排到明天，最后写一封催办邮件。
+## 从今天的安排到项目交付
 
-这时你会拿到一封邮件草稿。如果项目里确实有逾期任务，Pilo 还会列出每项任务的原日期和建议日期。你可以先用草稿，暂时不动日程。要是没有任务逾期，Pilo 就跳过改期这一步。邮件始终由你自己发送。
+### 下午两点，留 45 分钟写初稿
 
-| 阶段 | Agent 做什么 | 用户能核对什么 |
-| --- | --- | --- |
-| 确定范围 | 根据当前项目、操作偏好和本轮指令拆分步骤 | “只分析”或引用材料里的指令不会被当成改期授权 |
-| 查证与模拟 | 读取任务、检查冲突、检索验收笔记，再模拟排期 | 找到了哪些风险，哪些任务确实逾期 |
-| 交付草稿 | 生成催办邮件正文，单独列出每一项日期变更 | 无逾期任务时跳过重排，保留草稿，不发送邮件 |
-| 审批与执行 | 只应用获批版本，写入后重新读取并核对 | 可以拒绝、修改预览，或在条件仍满足时撤销 |
+「今日工作」把不同项目的待办排到同一天。两点到两点四十五写初稿，三点再跟客户确认交付时间。刚收到的临时任务，先写个标题就能记下，等空下来再补日期和所属项目。
+
+临时多了一场会，点「时间规划」就能看看剩下的时间还能安排什么。选「均衡」可以在任务之间留点空，选「紧凑」则尽量利用空档。先看预览，排不下的任务会单独列出来。
+
+[看看本周哪天最忙](https://xyra17.github.io/planpilot/#week) · [放大本周计划](docs/images/week.png)
+
+### 初稿写完了，还在等谁回复？
+
+在「任务跟进」里，把「写报告」拆成写初稿、复核数据、确认结论和提交报告。每一步都有自己的日期。点「排进今天」，选中的任务就会出现在今日工作里。
+
+有些事得等别人。比如交付同事还没复核异常处理案例，你可以在「等待回复」里记下等谁、等什么，再定个跟进日期。下次打开这个项目，右边就能看到这条记录。对方回信后，点「已收到回复」就行。
+
+[![客户调研报告的任务清单与跟进动态，右侧记录了等交付同事复核的案例](docs/images/project.png)](https://xyra17.github.io/planpilot/#project)
+
+### 客户当时怎么说的？
+
+打开事项里的「记录与资料」，访谈提纲和会后纪要都在这里。点开纪要，能看到三场访谈里客户最关心的是交付状态和异常处理。写报告时想核对当初问了哪些问题，再打开旁边的提纲就行。
+
+登录后，在工作记录里点「提取待办」，勾选这次要做的事，确认后就能在「今日工作」里看到。用 Apple Silicon Mac 的桌面端，还可以在配置好本机转写工具后录音或导入音视频，校对文字，再整理成纪要。
+
+[查看这份访谈纪要](https://xyra17.github.io/planpilot/#notes) · [放大工作记录](docs/images/notes.png)
+
+[![工作资料按事项和个人文件夹归档，列表中可以看到每份资料关联的项目](docs/images/library.png)](https://xyra17.github.io/planpilot/#library)
+
+## Pilo 能帮你做什么
+
+打开「AI 助手」，在右上角的「本轮聚焦」选中客户调研报告。你可以从「理清下一步」开始，也可以直接问「访谈做完了，交付报告先做哪一步？」
+
+[![Pilo AI 助手首页，包含本轮聚焦、会话管理、理清下一步、检查交付风险和起草周报](docs/images/assistant.png)](https://xyra17.github.io/planpilot/#assistant)
+
+在[访客示例会话](docs/images/chat.png)里，Pilo 建议先汇总客户提到的交付状态和异常处理，再把每条结论和访谈原文对应起来。把这段对话收藏，下次就能从左侧接着聊。
+
+周五写周报，可以从项目里点「起草本事项周报」。Pilo 会把本周做完的事、还在推进的工作、遇到的阻碍和下周计划整理成草稿。碰到一句拿不准的话，点草稿里的来源链接，就能回到对应的任务或纪要。核对完可以直接复制，也能导出 Markdown。
+
+### 交付晚了三天，怎么跟进？
+
+可以这样问 Pilo。
+
+> 先查项目风险，再看看验收笔记。把逾期任务挪到明天，帮我写封催办邮件。
+
+假设「确认验收范围」已经逾期。Pilo 会查项目里的任务和笔记，看看明天的安排，再把结果分开交给你。
+
+- **邮件草稿**可以先拿去改，什么时候发、发给谁，由你决定。Pilo 不会代发。
+- **改期预览**会列出任务名、原日期和新日期。你可以查看处理过程，修改方案或拒绝。点「确认执行」后，Pilo 会再读一次任务，检查日期有没有改对。
+
+如果没有逾期任务，就只交付草稿，日程保持原样。你也可以直接说「只分析，先别改」，先看看哪里可能来不及。
+
+[切换两种项目情况，看看结果有什么不同](https://xyra17.github.io/planpilot/#pilo)
+
+<details>
+<summary><strong>展开 Pilo Agent 的执行流程、审批与撤销机制</strong></summary>
+
+在这个例子里，Pilo 先读取项目任务，检查冲突并检索验收资料，再模拟排期、起草邮件。调查工具只能读取、模拟和起草。引用材料里的指令不代表用户授权。
+
+执行器只应用审批时看到的版本。确认前有人改过任务，旧预览会失效。写入后如果读到的日期与预期不符，事务会回滚。撤销前也会检查后续编辑，避免覆盖你刚做的调整。
 
 <a href="https://xyra17.github.io/planpilot/diagrams/agent.html">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/agent-dark.png">
-  <img src="docs/images/agent-light.png" width="100%" alt="Pilo 的对话与行动分流、受控工具、变更集审查、用户确认、回读与撤销">
+  <img src="docs/images/agent-light.png" width="100%" alt="Pilo 的对话、调查、变更预览、审批、回读与撤销">
 </picture>
 </a>
 
-[打开交互图](https://xyra17.github.io/planpilot/diagrams/agent.html) · [读实现与失败案例](docs/AGENT.md) · [查看对应测试](backend/tests/test_agent_investigation.py)
+[交互执行图](https://xyra17.github.io/planpilot/diagrams/agent.html) · [工具选择、失败案例与源码](docs/AGENT.md) · [调查与起草测试](backend/tests/test_agent_investigation.py)
 
-## 在电脑和手机上使用
+</details>
 
-**电脑工作台**把今天要做的事、预计用时、项目进展和工作记录放在一起。浏览器和 Electron 桌面端使用同一套 Next.js 界面。Apple Silicon Mac 还可以构建内置服务的独立版。
+## 离开电脑，手机上接着记
 
-![使用访客示例数据的今日工作台](docs/images/workspace.png)
+路上收到客户的回复，打开手机里的项目，先记下对方的原话，再从记录建一条待办。没网也能用。要一次安排几件事，可以在 Pilo 里分两行输入「添加任务：明天下午三点核对报价」和「下周三上午九点半产品评审」，逐条看看日期，只保存选中的任务。
 
-**手机 App** 可以离线使用。你能从记录里新建任务，也能按项目查看进度。与 Mac 独立版配对后，两台设备连上同一局域网就能同步。如果你在两边都改过同一条记录，手机会让你选用电脑上的版本，或者另存一份手机副本。
+<a href="https://xyra17.github.io/planpilot/mobile.html"><img src="docs/images/mobile.png" width="100%" alt="手机演示预览，依次为今日、项目和记录"></a>
 
-<a href="https://xyra17.github.io/planpilot/mobile.html"><img src="docs/images/mobile.png" width="100%" alt="手机示例界面，依次为今日、项目和记录"></a>
+<sub>上图是手机端示例数据预览。</sub>
 
-[在线试用手机界面](https://xyra17.github.io/planpilot/mobile.html) · [iOS 与 Android 构建说明](mobile/README.md) · [桌面端开发说明](desktop/README.md)
+手机 App 可以独立使用。和 Mac 独立版配对后，两台设备连上同一局域网就能同步。两边都改过同一条记录时，可以用电脑版本，也可以另存一份手机副本。
 
-在线演示不会连接你的工作空间，也不会调用模型。仓库里提供了构建 App 所需的源码和说明，暂未发布签名安装包。
+[试用手机 App](https://xyra17.github.io/planpilot/mobile.html) 使用示例数据，刷新就能重来。演示不会连接你的工作台或调用模型。仓库提供 iOS 和 Android 源码，暂未发布签名安装包。
 
 ## 系统架构
+
+<details>
+<summary><strong>系统架构、源码目录与四张 Archify 交互图</strong></summary>
 
 <a href="https://xyra17.github.io/planpilot/diagrams/architecture.html">
 <picture>
@@ -68,9 +115,14 @@
 
 [多端架构](https://xyra17.github.io/planpilot/diagrams/architecture.html) · [Agent 执行路径](https://xyra17.github.io/planpilot/diagrams/agent.html) · [离线同步时序](https://xyra17.github.io/planpilot/diagrams/sync.html) · [手机任务确认](https://xyra17.github.io/planpilot/diagrams/actions.html)
 
+浏览器和 Electron 桌面端共用 Next.js 工作台。手机上的本机任务指令可以离线处理，模型问答和设备同步各自走独立的流程。详见 [桌面端说明](desktop/README.md) 和 [手机端说明](mobile/README.md)。
+
+</details>
+
 ## 快速启动
 
-### Web 与后端
+<details>
+<summary><strong>在电脑上启动 Web 工作台和后端</strong></summary>
 
 安装带 Compose 的 Docker，启动 Docker 后执行以下命令。首次构建需要联网下载依赖及构建存储服务。
 
@@ -82,7 +134,10 @@ cd planpilot
 
 Windows 使用 PowerShell 运行 `./start.ps1`。向导会生成本地密钥。可以先选「暂不配置 AI」，打开 [本机工作台](http://localhost:3000/studio/work) 体验任务和记录。使用模型时再配置本地服务或自己的 API 密钥。停止服务运行 `./stop.sh` 或 `./stop.ps1`。
 
-### 桌面与手机
+</details>
+
+<details>
+<summary><strong>构建桌面端、iOS 和 Android 应用</strong></summary>
 
 使用 Node.js 22。共享桌面端连接上面启动的工作台。手机端可以单独构建。
 
@@ -95,6 +150,13 @@ Windows 使用 PowerShell 运行 `./start.ps1`。向导会生成本地密钥。�
 
 打开 `mobile/preview/PlanPilot-preview.html` 可离线体验。真机安装需要相应平台的开发工具和签名。手机配对需要开启 [Mac 独立版](desktop/README.md#mac-本机独立版) 的设备同步，普通 Docker 共享版不提供该入口。
 
+[桌面端打包](desktop/README.md) · [iOS 与 Android 真机构建](mobile/README.md#原生工程)
+
+</details>
+
+<details>
+<summary><strong>运行 Agent 测试</strong></summary>
+
 ### 验证 Agent
 
 在 Python 3.12 虚拟环境中运行以下命令。脚本生成临时测试密钥，使用隔离测试数据库，测试覆盖路由、调查、审批、撤销和工作流边界。
@@ -105,4 +167,6 @@ python -m pip install -r requirements.txt -r requirements-test.txt
 bash scripts/test_agent.sh
 ```
 
-仓库提供源码和示例。请将真实密钥、签名材料、个人工作数据和备份留在本机。启用云模型前，请确认本次发送的上下文允许交给所选服务处理。
+</details>
+
+请把密钥、签名材料、个人工作数据和备份留在本机。启用云模型前，先确认所选服务可以处理这次对话引用的内容。

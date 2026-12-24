@@ -1,0 +1,85 @@
+:root{--ink:#172645;--text:#485b77;--line:#d6deef;--blue:#4b4fc1;--paper:#f7f9ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.wrap{width:min(1120px,90%);margin-inline:auto;scroll-margin-top:22px}
+header,footer,.brand,nav,.views,.caption,.choices,.links{display:flex;align-items:center}
+header,footer,.caption{justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{gap:10px;letter-spacing:-.04em;font:700 24px/1 "Avenir Next",system-ui,sans-serif}
+.brand img{background:var(--ink);border-radius:12px}
+nav{gap:clamp(14px,3vw,36px);font-size:15px}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--blue)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #5584ed;outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,p,figure,blockquote{margin:0}
+h1,h2{line-height:1.32;text-wrap:balance}
+h1{font-size:clamp(32px,4.15vw,62px);letter-spacing:-.045em}
+h2{font-size:clamp(25px,2.65vw,38px);letter-spacing:-.025em}
+p,figcaption{color:var(--text);text-wrap:pretty}
+.intro{text-align:center;padding:52px 0 30px}
+.intro p{margin:14px auto 0;max-width:33em;font-size:18px}
+button,summary{color:inherit;cursor:pointer;font:inherit}
+button{border:none;background:none}
+.views{justify-content:center;gap:clamp(10px,3vw,44px);margin:0 auto 20px}
+.views button{padding:7px 2px;font-weight:550;border-bottom:3px solid transparent;color:var(--text)}
+.views button[aria-pressed=true],.views button:hover{color:var(--blue);border-color:currentColor}
+.screen{border:1px solid #cdd6ef;border-radius:17px;overflow:hidden;box-shadow:0 16px 45px #253c7820}
+.screen a,figure a{display:block;cursor:zoom-in}
+.screen img,figure img{width:100%}
+.caption{margin:30px 0 7px;gap:20px}
+.caption h2{font-size:23px}
+.caption p{margin-top:8px}
+.caption a,.copy a,.links a{font-weight:600;color:var(--blue);white-space:nowrap}
+.caption a:hover,.copy a:hover,.links a:hover{text-decoration:underline}
+.source,figcaption{font-size:13px;color:#637592}
+.chapter{display:grid;grid-template-columns:34fr 59fr;align-items:center;gap:7%;padding:65px 0}
+#pilo{border-top:1px solid var(--line);margin-top:54px}
+.copy h2{font-size:clamp(24px,2.48vw,35px)}
+.copy p{margin:18px 0;font-size:17px;line-height:1.9}
+figure img{border-radius:14px;box-shadow:0 9px 28px #253c7814}
+figcaption{margin-top:12px}
+.example{background:#e8edff;border-radius:20px;padding:clamp(24px,4vw,58px)}
+.example h2{font-size:clamp(23px,2.2vw,32px)}
+blockquote{margin:14px 0 25px;font-size:19px}
+.choices{gap:4px;margin-bottom:18px}
+.choices button{border-radius:8px;padding:8px 16px;font-size:15px}
+.choices button[aria-pressed=true]{background:var(--ink);color:white}
+.example p{max-width:46em;margin-bottom:8px}
+.phone figure a{cursor:pointer}
+.copy .launch{display:inline-block;color:white;background:var(--ink);border-radius:10px;padding:10px 24px}
+details{border-block:1px solid var(--line)}
+summary{font-size:22px;font-weight:650;padding:25px 0}
+summary:hover,summary::marker{color:var(--blue)}
+.diagrams{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:28px 0}
+.diagrams a{font-size:18px;font-weight:600}
+.diagrams img{width:100%;aspect-ratio:1.8;object-fit:contain;background:white;margin-top:12px;border-radius:10px}
+.links{flex-wrap:wrap;gap:8px 22px;margin-bottom:28px}
+footer{padding:30px 0 54px;color:var(--text);font-size:14px}
+@media(max-width:760px){
+  .wrap{width:91%}
+  header{padding:15px 0;flex-wrap:wrap;gap:12px}
+  .brand{font-size:20px;gap:6px}
+  .brand img{width:31px;border-radius:9px}
+  nav{font-size:13px;gap:12px}
+  .intro{text-align:left;padding:34px 0 18px}
+  .intro h1{font-size:clamp(22px,6.4vw,36px)}
+  .intro p,.copy p,blockquote{font-size:16px}
+  .intro p{max-width:none;margin-top:10px}
+  .views{display:grid;grid-template-columns:repeat(3,1fr);gap:5px 10px;margin-bottom:14px}
+  .views button{font-size:15px;padding:6px 0}
+  .screen,figure img{border-radius:8px}
+  .caption{align-items:baseline;position:relative;display:block;margin:22px 0 8px}
+  .caption h2{font-size:20px}
+  .caption p{font-size:15px;margin-bottom:6px}
+  .caption a{font-size:14px}
+  .chapter,.diagrams{grid-template-columns:1fr;gap:22px;padding:32px 0}
+  #pilo{margin-top:30px}
+  .copy p{margin:12px 0}
+  .choices button{font-size:14px;padding:7px 10px}
+  .example{padding:23px 17px;font-size:15px}
+  .diagrams{margin:0}
+  .links{font-size:14px}
+  summary{font-size:19px;padding:18px 0}
+}
+@media(max-width:365px){nav{width:100%;justify-content:space-between}.choices button{font-size:13px;padding:7px 8px}}
