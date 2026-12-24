@@ -1,0 +1,344 @@
+/* Shared by the mobile lists and the offline style samples. */
+html[data-style='paper'],
+.journal-sample[data-style='paper'] {
+  --journal-stock: linear-gradient(100deg, #fffdf9, #fffcf9 64%, #eee8e6);
+  --journal-grain: url(assets/grain.svg);
+  --journal-fold: 23px;
+  --journal-corner: #e9ddf3;
+  --journal-binding: #ad739a3b;
+  --journal-rule: #5a3c7021;
+  --journal-leading: 25px;
+  --paper: #faf7f5;
+  --sky: #faf7f5;
+  --fog: #fffdfc;
+  --field: #fffcfa;
+  --tint: #f1eaf4;
+  --ink: #241f23;
+  --accent: #70438d;
+  --action: #724594;
+  --muted: #716572;
+  --line: #47334629;
+  --control: #938698;
+  --complete: #805c98;
+  --background: #ede7e5;
+}
+
+html[data-style='ink'],
+.journal-sample[data-style='ink'] {
+  --ink: #fcfbff;
+  --muted: #cbc6dc;
+  --line: #c9c1eb24;
+  --scene: url(assets/dusk.webp);
+  --journal-track: #dbc7ef3b;
+  --journal-light: #ebcdff;
+  --journal-halo: 0 0 12px 2px #edc1ff8a;
+  --journal-saturation: 0.76;
+  --paper: #1a1726;
+  --sky: #191624;
+  --tint: #43374e;
+  --accent: #e5c6ee;
+  --action: #dac5e9;
+  --fog: #282334;
+  --glass: #433b509e;
+}
+
+/* Entry typography and action area. */
+.library .note {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 17px 0 18px;
+}
+.library .noteMeta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  padding-right: 76px;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+}
+.library .noteMeta em {
+  font-style: normal;
+  font-weight: 450;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  min-width: 0;
+}
+.library .noteMeta em:before {
+  content: '·';
+  margin-right: 8px;
+}
+.library .note strong {
+  font-weight: 580;
+  line-height: 1.5;
+}
+.library .note span,
+.library .note strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.library .note span {
+  line-height: 1.65;
+  font-size: 14px;
+  color: var(--muted);
+}
+.library .noteWrap [data-from-note] {
+  top: 5px;
+  font-size: 12px;
+  gap: 4px;
+  min-width: 64px;
+  justify-content: center;
+}
+.library [data-from-note] svg {
+  height: 15px;
+}
+.library .noteWrap {
+  isolation: isolate;
+}
+.library .note:active {
+  transform: scale(0.985);
+}
+
+/* Paper stock, binding, ruling and turned corner. */
+[data-style='paper'] .library .scenery {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--journal-grain);
+  opacity: 0.12;
+}
+
+[data-style='paper'] .library .summary h1 {
+  font-size: 34px;
+  font-weight: 620;
+}
+[data-style='paper'] .library .cover,
+[data-style='paper'] .library .noteWrap {
+  position: relative;
+  border: 0;
+  border-radius: 3px;
+  background: var(--journal-stock);
+  box-shadow:
+    0 8px 14px -9px #43263d40,
+    0 2px 1px #503e5014;
+  isolation: isolate;
+}
+
+[data-style='paper'] .library .cover:before,
+:is([data-style='paper'], [data-style='rose'], [data-style='dots'])
+  .library
+  .noteWrap:before {
+  position: absolute;
+  content: '';
+  inset: 0;
+  background: var(--journal-grain);
+  opacity: var(--grain-strength, 0.115);
+  z-index: -1;
+  pointer-events: none;
+}
+
+[data-style='paper'] .library .noteWrap {
+  margin: 15px 0;
+}
+:is([data-style='paper'], [data-style='rose']) .library .noteWrap:after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--journal-fold);
+  height: var(--journal-fold);
+  background: linear-gradient(
+    135deg,
+    var(--journal-corner) 47%,
+    var(--fold-crease, #cab7d3) 50%,
+    var(--fold-back, var(--paper)) 51%
+  );
+  filter: drop-shadow(-2px -2px 2px #0001);
+  pointer-events: none;
+}
+[data-style='paper'] .library .note {
+  padding: 17px 19px 23px 25px;
+  gap: 7px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 13px,
+    var(--journal-binding) 13px 14px,
+    transparent 14px
+  );
+}
+:is([data-style='paper'], [data-style='rose']) .library .note span {
+  line-height: var(--journal-leading);
+  background: repeating-linear-gradient(
+    transparent 0 calc(var(--journal-leading) - 1px),
+    var(--journal-rule) calc(var(--journal-leading) - 1px)
+      var(--journal-leading)
+  );
+}
+[data-style='paper'] .library .noteWrap [data-from-note] {
+  right: 12px;
+}
+[data-style='paper'] .library .note strong {
+  font:
+    600 19px/1.45 'Songti SC',
+    'STSong',
+    serif;
+}
+
+html:is([data-style='mist'], [data-style='ink']) .library .scenery,
+.journal-sample[data-style='ink'] .library .scenery {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: var(--scene) center 48% / cover no-repeat;
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(black 68%, transparent 99%);
+  mask-image: linear-gradient(black 68%, transparent 99%);
+}
+
+/* Twilight shares the date axis with project deadlines. */
+html[data-style='ink'] .library .scenery,
+.journal-sample[data-style='ink'] .library .scenery {
+  background-image:
+    linear-gradient(170deg, #18153088, transparent 95%), var(--scene);
+  filter: saturate(var(--journal-saturation));
+}
+[data-style='ink'] .library .summary h1,
+[data-style='ink'] .library .note strong,
+[data-style='ink'] .library .coverText strong {
+  font-family: 'Songti SC', 'STSong', serif;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+[data-style='ink'] .library .summary h1 {
+  font-size: 40px;
+  letter-spacing: 3px;
+}
+
+.deadlineRail,
+.dateRail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 61px;
+  padding: 18px 0 0;
+  border-right: 1px solid var(--journal-track);
+  font-style: normal;
+}
+.library .deadlineRail small,
+.library .dateRail small {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.3;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.library .deadlineRail .late {
+  color: var(--danger);
+}
+.deadlineRail b,
+.dateRail b {
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+.deadlineRail:after,
+.dateRail:after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 26px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--journal-light);
+  box-shadow: var(--journal-halo);
+}
+:is([data-style='ink'], [data-style='mist']) .library .withDate .note {
+  padding-left: 80px;
+  min-height: 108px;
+}
+[data-style='ink'] .library .note {
+  border: none;
+  padding-block: 16px 23px;
+}
+[data-style='ink'] .library .note strong {
+  font-size: 20px;
+}
+
+/* Navigation finishes. */
+[data-style='paper'] .tabs {
+  box-shadow: none;
+  border: 0;
+  background: none;
+}
+[data-style='paper'] .tabs [aria-current='true'] .marker {
+  inset: auto 36% 0;
+  height: 2px;
+  background: var(--accent);
+}
+[data-style='paper'] .bottom .primary {
+  border-radius: 16px;
+  width: 51px;
+  height: 51px;
+}
+
+html:is([data-style='ink'], [data-style='mist'])
+  .tabs
+  [aria-current='true']
+  .marker {
+  background: #e5d2ff16;
+}
+html:is([data-style='ink'], [data-style='mist']) .tabs {
+  background: linear-gradient(110deg, #524c6885, #373347aa);
+}
+html[data-style='ink'] .bottom .primary {
+  background: linear-gradient(155deg, #eedfff, var(--action) 45%, #b39ad2);
+}
+
+@media (max-width: 360px) {
+  .library .noteMeta {
+    font-size: 11px;
+    gap: 4px;
+    padding-right: 68px;
+  }
+  .library .noteMeta em:before {
+    margin-right: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style='paper'], [data-style='rose']):not([data-motion='minimal'])
+    .library
+    .noteWrap:after {
+    transition: transform 0.24s;
+    transform-origin: bottom right;
+  }
+  :is([data-style='paper'], [data-style='rose'])
+    .library
+    .noteWrap:active:after {
+    transform: scale(1.4);
+  }
+  [data-motion='immersive']:not(.paused)
+    .library
+    :is(.deadlineRail, .dateRail):after {
+    animation: glimmer 2.8s infinite alternate;
+  }
+}
+@keyframes glimmer {
+  to {
+    opacity: 0.45;
+  }
+}

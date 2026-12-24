@@ -1,0 +1,64 @@
+name: Live LLM Quality
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-llm:
+    name: Real model integration contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: planpilot
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: planpilot_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U planpilot -d planpilot_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: postgresql+asyncpg://planpilot:password@localhost:5432/planpilot_test
+      TEST_DATABASE_URL: postgresql+asyncpg://planpilot:password@localhost:5432/planpilot_test
+      REDIS_URL: redis://localhost:6379/0
+      SECRET_KEY: ci-test-secret-key-min-32-chars-here
+      ENVIRONMENT: test
+      PLANPILOT_RUN_LIVE_LLM_TESTS: "1"
+      SMART_API_KEY: ${{ secrets.PLANPILOT_SMART_API_KEY }}
+      SMART_BASE_URL: ${{ secrets.PLANPILOT_SMART_BASE_URL }}
+      SMART_MODEL_NAME: ${{ secrets.PLANPILOT_SMART_MODEL_NAME }}
+      SMART_PRO_MODEL_NAME: ${{ secrets.PLANPILOT_SMART_PRO_MODEL_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: pip install -r requirements.txt -r requirements-test.txt
+      - run: alembic upgrade head
+      - name: Require an explicit live model configuration
+        run: |
+          test -n "$SMART_API_KEY" || { echo "PLANPILOT_SMART_API_KEY is not configured"; exit 1; }
+          test -n "$SMART_BASE_URL" || { echo "PLANPILOT_SMART_BASE_URL is not configured"; exit 1; }
+          test -n "$SMART_MODEL_NAME" || { echo "PLANPILOT_SMART_MODEL_NAME is not configured"; exit 1; }
+      - name: Run live model contracts separately
+        run: pytest tests/integration/test_06_agent.py -m "integration and live_llm" -q --tb=short

@@ -1,0 +1,27 @@
+{
+ "schema_version":1,"diagram_type":"workflow",
+ "meta":{"title":"PlanPilot · 手机端如何确认一批任务","quality_profile":"showcase","viewBox":[1050,520],
+ "legend":{"entries":{"frontend":{"label":"手机界面"},"security":{"label":"校验"},"backend":{"label":"本机逻辑"},"database":{"label":"本机存储"},"external":{"label":"用户操作"}}}},
+ "lanes":[{"id":"input","label":"用户操作"},{"id":"logic","label":"任务处理"},{"id":"result","label":"保存结果"}],
+ "phases":[{"id":"draft","label":"拟定安排","fromCol":0,"toCol":1},{"id":"check","label":"预览与确认","fromCol":2,"toCol":3,"variant":"emphasis"},{"id":"write","label":"校验与保存","fromCol":4,"toCol":5,"variant":"security"}],
+ "mainPath":["request","parse","drafts","preview","approve","guard","save","receipt"],
+ "nodes":[
+ {"id":"request","lane":"input","col":0,"type":"external","label":"输入安排","sublabel":"新建或改期"},
+ {"id":"parse","lane":"logic","col":0,"type":"backend","label":"识别日期","sublabel":"匹配任务范围"},
+ {"id":"drafts","lane":"logic","col":1,"type":"backend","label":"生成草稿","sublabel":"保留原始内容"},
+ {"id":"preview","lane":"input","col":1,"type":"frontend","label":"逐项预览","sublabel":"修改标题与日期"},
+ {"id":"approve","lane":"input","col":3,"type":"external","label":"确认保存","sublabel":"只提交勾选项"},
+ {"id":"guard","lane":"logic","col":3,"type":"security","label":"重新核对","sublabel":"版本与冲突状态"},
+ {"id":"pause","lane":"result","col":3,"type":"security","label":"暂停写入","sublabel":"提示重新预览"},
+ {"id":"save","lane":"logic","col":5,"type":"database","label":"写入手机","sublabel":"任务与撤销记录"},
+ {"id":"receipt","lane":"result","col":5,"type":"frontend","label":"显示结果","sublabel":"可请求撤销"}
+ ],
+ "edges":[
+ {"from":"request","to":"parse"},{"from":"parse","to":"drafts"},{"from":"drafts","to":"preview"},
+ {"from":"preview","to":"approve","label":"选定任务","variant":"emphasis"},
+ {"from":"approve","to":"guard","variant":"security"},
+ {"from":"guard","to":"save","label":"校验通过","variant":"emphasis"},
+ {"from":"guard","to":"pause","role":"error","variant":"security","label":"已变更"},
+ {"from":"save","to":"receipt","variant":"emphasis"}],
+ "cards":[{"dot":"cyan","title":"一句话拆成多项","items":["例如「添加任务：明天核对报价；下周三产品评审」。"]},{"dot":"violet","title":"返回对话再改","items":["预览时可以说「第二项改到周五」，再检查日期。"]},{"dot":"emerald","title":"撤销也要确认","items":["输入「撤销」后，先核对即将恢复或移除的任务。"]}]
+}

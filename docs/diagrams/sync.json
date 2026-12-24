@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "PlanPilot · 一条离线任务如何同步到电脑",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1080,
+      525
+    ],
+    "column_fit": "spread",
+    "legend": {
+      "entries": {
+        "default": {
+          "label": "请求"
+        },
+        "emphasis": {
+          "label": "数据操作"
+        },
+        "security": {
+          "label": "加密传输"
+        },
+        "return": {
+          "label": "返回"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "editor",
+      "type": "frontend",
+      "label": "手机编辑器",
+      "sublabel": "任务与记录"
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "IndexedDB",
+      "sublabel": "本机数据"
+    },
+    {
+      "id": "sync",
+      "type": "frontend",
+      "label": "同步队列",
+      "sublabel": "手机端"
+    },
+    {
+      "id": "link",
+      "type": "security",
+      "label": "配对服务",
+      "sublabel": "POST /exchange"
+    },
+    {
+      "id": "domain",
+      "type": "backend",
+      "label": "同步服务",
+      "sublabel": "Mac 独立版"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL",
+      "brand": "postgresql",
+      "sublabel": "工作空间"
+    }
+  ],
+  "segments": [
+    {
+      "from": 145,
+      "to": 212,
+      "label": "离线保存"
+    },
+    {
+      "from": 219,
+      "to": 349,
+      "label": "联网提交"
+    },
+    {
+      "from": 356,
+      "to": 449,
+      "label": "增量拉取"
+    }
+  ],
+  "messages": [
+    {
+      "from": "editor",
+      "to": "cache",
+      "y": 166,
+      "label": "保存任务与待发操作",
+      "variant": "emphasis"
+    },
+    {
+      "from": "cache",
+      "to": "sync",
+      "y": 199,
+      "label": "读取待同步项"
+    },
+    {
+      "from": "sync",
+      "to": "link",
+      "y": 240,
+      "label": "加密提交 write",
+      "variant": "security"
+    },
+    {
+      "from": "link",
+      "to": "domain",
+      "y": 271,
+      "label": "验证设备后转交"
+    },
+    {
+      "from": "domain",
+      "to": "db",
+      "y": 302,
+      "label": "校验版本并持久化",
+      "variant": "emphasis"
+    },
+    {
+      "from": "domain",
+      "to": "sync",
+      "y": 333,
+      "label": "经配对服务返回新版本",
+      "variant": "return"
+    },
+    {
+      "from": "sync",
+      "to": "domain",
+      "y": 377,
+      "label": "经配对服务提交已知版本 pull",
+      "variant": "security"
+    },
+    {
+      "from": "domain",
+      "to": "sync",
+      "y": 408,
+      "label": "查询后经配对服务返回差量",
+      "variant": "return"
+    },
+    {
+      "from": "sync",
+      "to": "cache",
+      "y": 439,
+      "label": "合并未被编辑的项",
+      "variant": "emphasis"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "sync",
+      "from": 193,
+      "to": 444,
+      "type": "frontend"
+    },
+    {
+      "participant": "domain",
+      "from": 266,
+      "to": 337,
+      "type": "backend"
+    },
+    {
+      "participant": "db",
+      "from": 297,
+      "to": 322,
+      "type": "database"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "配对前提",
+      "items": [
+        "在可信局域网内，用三分钟有效的一次性配对码连接。"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "回执丢失",
+      "items": [
+        "手机保留同一操作编号。重试时电脑可返回原回执。"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "版本冲突",
+      "items": [
+        "电脑返回当前版本，手机保留本地修改，等待用户选择。"
+      ]
+    }
+  ]
+}

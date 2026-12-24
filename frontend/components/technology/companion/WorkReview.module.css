@@ -1,0 +1,91 @@
+.reminder, .steps {
+  --muted: var(--session-muted, var(--workspace-secondary));
+  --accent: var(--session-accent, var(--workspace-accent));
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.reminder { display: block; margin: 10px auto 0; width: fit-content; max-width: min(460px, 80vw); }
+.reminder button, .steps summary { display: flex; align-items: center; justify-content: center; gap: 7px; }
+.reminder button {
+  border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer;
+  min-height: 34px; padding: 0 10px; border-radius: 10px; max-width: 100%;
+}
+.line svg { flex: none; }
+.line svg:first-child, .steps li svg { color: var(--accent); }
+.line strong, .line span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.line strong { max-width: 52%; font-weight: 550; color: var(--session-ink); }
+.line span { flex-shrink: 0; max-width: 55%; }
+.line[data-state=open] svg:last-child { transform: rotate(180deg); }
+.reminder button:hover, .line[data-state=open], .steps summary:hover { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.reminder button:disabled { opacity: .55; cursor: wait; }
+.options {
+  display: flex;
+  flex-direction: column;
+  width: min(388px, calc(100vw - 36px));
+  max-height: min(440px, var(--radix-dropdown-menu-content-available-height));
+  border: 1px solid var(--session-rule);
+  border-radius: 17px;
+  background: var(--coach-field);
+  box-shadow: 0 12px 36px #111b3921, 0 2px 6px #111b390a;
+  text-align: left;
+  outline: none;
+  overflow: hidden;
+}
+.details { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 14px 10px 8px; }
+.details > div:first-child { padding: 0 6px; font-size: 13px; }
+.details strong { display: block; color: var(--session-ink); font-size: 15px; line-height: 1.45; margin: 5px 0 3px; }
+.kicker, .more { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--accent); }
+.kicker span, .more { color: var(--muted); }
+.evidence { font-size: 12px; margin: 3px 0 0; }
+.options [role=menuitem] { display: flex; align-items: center; gap: 6px; padding: 6px; min-height: 36px; border-radius: 9px; cursor: pointer; outline: none; }
+.options .review { justify-content: center; margin: 11px 4px 4px; background: var(--session-active); color: var(--accent); font-weight: 600; }
+.options [role=separator] { height: 1px; margin: 11px 6px 9px; background: var(--session-rule); }
+.more { padding-inline: 6px; }
+.other > div { flex: 1; min-width: 0; }
+.other strong, .other span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.other strong { margin: 0; font-size: 13px; font-weight: 550; }
+.other span { font-size: 12px; }
+.other small { color: var(--accent); font-size: 11px; }
+.feedback { display: flex; padding: 4px 8px; border-top: 1px solid var(--session-rule); flex: none; }
+.feedback [role=menuitem] { flex: 1; justify-content: center; padding-inline: 2px; font-size: 12px; white-space: nowrap; }
+.options [role=menuitem][data-highlighted] { background: var(--session-hover); color: var(--accent); }
+.options .review[data-highlighted] { box-shadow: inset 0 0 0 1px var(--accent); }
+.steps { margin: 10px 0 3px; text-align: left; }
+.steps summary { justify-content: flex-start; cursor: pointer; min-height: 36px; border-radius: 7px; padding: 0 5px; list-style: none; }
+.steps summary::-webkit-details-marker { display: none; }
+.steps summary span { margin-left: auto; font-size: 12px; }
+.steps[open] summary svg { transform: rotate(180deg); }
+.steps ol { list-style: none; margin: 4px 0 0; padding: 0 5px; }
+.steps li { display: grid; grid-template-columns: 14px minmax(0,1fr) auto; gap: 8px; align-items: center; padding: 5px 0; }
+.steps li small { font-size: 12px; }
+@media(max-width: 580px) {
+  .reminder button { padding: 0 5px; font-size: 12px; gap: 5px; }
+  .options [role=menuitem] { min-height: 42px; }
+}
+.line b { color:var(--accent); background:var(--session-active); font-size:11px; font-weight:600; padding:1px 6px; border-radius:10px; }
+.line span { flex-shrink:1; }
+.settings { display:grid; gap:8px; margin:3px 8px 12px 18px; color:var(--coach-drawer-title); font-size:13px; }
+.settings > small { font-size:12px; line-height:1.55; color:var(--coach-drawer-muted); }
+.settings > strong { font-size:12px; font-weight:550; color:var(--coach-drawer-muted); }
+.topics,.levels,.hours { display:flex; align-items:center; gap:4px; }
+.topics { display:grid; grid-template-columns:1fr 1fr; gap:2px 6px; }
+.settings .topics button,.settings .levels button {
+  display:flex; gap:8px; align-items:center; justify-content:center; min-height:34px;
+  padding:5px; font:inherit; cursor:pointer; border:0; border-radius:9px; color:var(--coach-drawer-muted); background:transparent;
+}
+.settings .topics button { justify-content:flex-start; color:var(--coach-drawer-title); }
+.topics i { display:grid; place-items:center; width:15px; height:15px; border-radius:5px; box-shadow:inset 0 0 0 1px var(--coach-drawer-muted); }
+.topics [aria-pressed=true] i { color:var(--coach-drawer-accent-strong); background:color-mix(in srgb,currentColor 15%,transparent); box-shadow:inset 0 0 0 1px currentColor; }
+.levels,.hours { border-radius:12px; background:var(--coach-drawer-hover); padding:3px; }
+.settings .levels button { font-size:12px; flex:1; padding:3px 0; }
+.settings .levels button[aria-pressed=true],.settings .topics button:hover { color:var(--coach-drawer-accent-strong); background:color-mix(in srgb,currentColor 12%,transparent); }
+.hours { justify-content:space-evenly; padding:6px; color:var(--coach-drawer-muted); }
+.hours input { min-width:0; width:40%; background:transparent; border:0; color:var(--coach-drawer-title); font:inherit; font-variant-numeric:tabular-nums; padding:5px 2px; }
+:global(html[data-theme="notebook"] .app-shell .companion-workspace .companion-sidepanel.is-settings) .settings :is(button,input) { background:transparent; border-color:transparent; }
+:global(html[data-theme="notebook"] .app-shell .companion-workspace .companion-sidepanel.is-settings) .settings .levels button[aria-pressed=true] { background:var(--surface); color:var(--coach-drawer-accent-strong); }
+.pattern { border-radius:12px; background:var(--coach-drawer-hover); padding:10px 12px; min-width:0; line-height:1.6; }
+.pattern summary { cursor:pointer; font-weight:550; }
+.pattern p { color:var(--coach-drawer-muted); margin:5px 0; font-size:12px; }
+.pattern > div > button,.settings > a,.settings > button { color:var(--coach-drawer-accent-strong); font-size:12px; min-height:32px; margin-right:10px; }

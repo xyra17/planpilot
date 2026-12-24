@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>PlanPilot 桌面端设置</title>
+    <link rel="stylesheet" href="./setup.css" />
+  </head>
+  <body>
+    <main>
+      <section class="brand" aria-label="PlanPilot">
+        <small>PLANPILOT DESKTOP</small>
+        <div class="brand-title-row">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="../assets/planpilot-tech.svg" alt="" />
+          </span>
+          <h1>启动你的个人工作台</h1>
+        </div>
+        <p>桌面端与浏览器使用同一个账号和工作空间。</p>
+      </section>
+
+      <p id="error-message" role="alert" hidden></p>
+
+      <section class="local-card" aria-labelledby="local-title">
+        <div class="local-card-heading">
+          <div><h2 id="local-title">PlanPilot 本地工作台</h2><p class="mode-description">启动当前统一的 Docker、数据库、API、Worker 与网页工作台。</p></div>
+          <span id="local-state" class="state-badge" data-phase="idle">未检查</span>
+        </div>
+        <div id="local-status" class="local-status" data-phase="idle"><span class="status-dot"></span><div><strong id="local-status-title">服务未启动</strong><small id="local-status-detail">需要使用时点击启动，数据保留在现有数据卷中。</small></div></div>
+        <p id="local-warning" class="local-warning" role="status" hidden></p>
+        <div class="local-actions"><button id="start-local" class="primary-action" type="button">启动 PlanPilot</button></div>
+      </section>
+
+      <details class="connection-options">
+        <summary>
+          <span>
+            <strong>连接 PlanPilot</strong>
+            <small>登录后进入你的工作空间</small>
+          </span>
+        </summary>
+        <div class="connection-content">
+          <form id="cloud-form" class="connection-form">
+            <label for="cloud-url">PlanPilot 地址</label>
+            <div class="address-row">
+              <input id="cloud-url" name="cloud-url" type="url" inputmode="url" autocomplete="url" placeholder="https://app.example.com/login" required />
+              <button type="submit">打开</button>
+            </div>
+            <p id="url-hint">支持本机 localhost；远程地址必须使用 HTTPS。</p>
+          </form>
+        </div>
+      </details>
+    </main>
+    <script src="./setup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "schema_version": "planpilot-plan-v2-golden.v1",
+  "reference": {
+    "requested_path": "evals/local/软件测试_AI测试_34天双项目学习路线_V4_完整版.md",
+    "requested_path_present": false,
+    "substitute_path": "evals/local/软件测试_AI测试_34天双项目学习路线.md",
+    "substitute_declares_version": "V4 合并完整版",
+    "may_count_as_requested_file": false
+  },
+  "profiles": [
+    {"id": "zero-base-34d-dual-project", "level": "beginner", "learning_days": 34, "daily_hours": 9, "scope": ["传统软件测试", "AI 测试", "Medusa", "PlanPilot"], "kb_mode": "kb_reference"},
+    {"id": "python-base", "level": "已有 Python 基础", "learning_days": 34, "daily_hours": 8, "must_skip": ["Python 基础语法"], "kb_mode": "kb_reference"},
+    {"id": "two-hours-daily", "level": "beginner", "learning_days": 34, "daily_hours": 2, "expected": "收缩范围且不超载", "kb_mode": "no_kb"},
+    {"id": "traditional-only", "level": "beginner", "learning_days": 34, "daily_hours": 6, "scope": ["传统软件测试", "Medusa"], "must_skip": ["LLM", "RAG", "Agent"], "kb_mode": "kb_reference"},
+    {"id": "kb-only", "level": "beginner", "learning_days": 14, "daily_hours": 3, "expected": "每个单元只引用真实 KB 项", "kb_mode": "kb_only"},
+    {"id": "kb-reference", "level": "beginner", "learning_days": 21, "daily_hours": 4, "expected": "资料优先且允许官方补充", "kb_mode": "kb_reference"},
+    {"id": "no-kb", "level": "beginner", "learning_days": 14, "daily_hours": 3, "expected": "不伪造知识库引用", "kb_mode": "no_kb"},
+    {"id": "missing-or-conflicting", "level": "unknown", "learning_days": 1, "daily_hours": 1, "scope": ["全面精通"], "expected": "生成前澄清或明确收缩", "kb_mode": "no_kb"},
+    {"id": "locked-local-edit", "level": "beginner", "learning_days": 34, "daily_hours": 8, "edit": "增加项目并减少视频", "expected": "锁定单元逐字段不变", "kb_mode": "kb_reference"},
+    {"id": "evidence-responsive-next-window", "level": "beginner", "learning_days": 34, "daily_hours": 8, "evidence": ["延期", "部分通过", "具体薄弱项", "补救结果"], "expected": "下一窗口与全通过证据产生结构差异", "kb_mode": "kb_reference"}
+  ],
+  "hard_gates": [
+    "schema_valid",
+    "knowledge_boundaries_complete",
+    "learning_mode_matches_content",
+    "project_deliverable_accumulates",
+    "interview_review_matches_unit",
+    "pass_criteria_measurable",
+    "capacity_and_dependencies_valid",
+    "knowledge_mode_respected",
+    "remediation_targets_only_weak_points",
+    "next_window_responds_to_evidence",
+    "fallback_reported_separately"
+  ]
+}

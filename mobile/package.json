@@ -1,0 +1,31 @@
+{
+  "name": "planpilot-mobile",
+  "private": true,
+  "version": "1.7.0",
+  "scripts": {
+    "sync": "npm run build && cap sync",
+    "test": "npm run build && node preview-check.cjs",
+    "build": "esbuild src/app.js --bundle --format=esm --target=safari14,chrome90 --outfile=www/app.js --minify",
+    "test:iphone": "npm run build && node preview-check.cjs --iphone",
+    "ios": "npm run build && cap copy ios",
+    "test:journal": "node journal/build.cjs && node journal/check.cjs",
+    "test:library": "npm run build && node preview-demo.cjs && node library-check.cjs",
+    "test:scenes": "npm run build && node preview-demo.cjs && node scene-check.cjs",
+    "test:themes": "npm run build && node preview-demo.cjs && node themes-check.cjs",
+    "test:motion": "npm run build && node preview-demo.cjs && node motion-check.cjs",
+    "test:pilo": "npm run build && node pilo-check.cjs && node planning-check.cjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.4.3",
+    "@capacitor/core": "7.4.3",
+    "@capacitor/ios": "7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.4.3",
+    "@playwright/test": "1.56.1",
+    "esbuild": "0.25.12",
+    "jsqr": "1.4.0",
+    "lucide": "0.468.0",
+    "qrcode": "1.5.4"
+  }
+}

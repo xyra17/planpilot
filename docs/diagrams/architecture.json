@@ -1,0 +1,39 @@
+{
+  "schema_version":1,"diagram_type":"architecture",
+  "meta":{"title":"PlanPilot · 多端工作台架构","quality_profile":"showcase","viewBox":[1140,578],
+    "legend":{"entries":{"frontend":{"label":"客户端"},"backend":{"label":"应用服务"},"database":{"label":"数据存储"},"messagebus":{"label":"任务队列"},"security":{"label":"配对与授权"},"external":{"label":"访问入口"}}},
+    "views":[
+      {"id":"workspace","label":"共享工作台","focus":["browser","shell","web","api","store"],"note":"浏览器和桌面窗口加载同一套工作台，业务操作通过 API 写入。"},
+      {"id":"offline","label":"离线同步","focus":["local","phone","lan","api","store"],"note":"手机先在本机保存。配对后向 Mac 独立版提交变更并拉取差异。"},
+      {"id":"jobs","label":"异步任务","focus":["api","broker","worker","store"],"note":"耗时处理通过 Redis 排队，Celery 工作进程将结果写回数据库。"}
+    ]},
+  "components":[
+    {"id":"local","type":"database","label":"IndexedDB","sublabel":"离线副本与待发队列","pos":[42,52],"size":[178,76]},
+    {"id":"phone","type":"frontend","label":"手机 App","sublabel":"Capacitor · iOS / Android","pos":[334,52],"size":[178,76]},
+    {"id":"lan","type":"security","label":"局域网同步","sublabel":"本机独立版 · 38476","pos":[626,52],"size":[178,76]},
+    {"id":"shell","type":"frontend","label":"桌面客户端","sublabel":"Electron · 本机能力","pos":[42,236],"size":[178,76]},
+    {"id":"web","type":"frontend","label":"Next.js","brand":"next-js","sublabel":"今日 · 项目 · 记录","pos":[334,236],"size":[178,76]},
+    {"id":"api","type":"backend","label":"FastAPI","brand":"fastapi","sublabel":"工作空间与业务规则","pos":[626,236],"size":[178,76]},
+    {"id":"store","type":"database","label":"PostgreSQL","brand":"postgresql","sublabel":"业务数据 · pgvector","pos":[918,236],"size":[178,76]},
+    {"id":"browser","type":"external","label":"浏览器","sublabel":"Web 入口","pos":[334,420],"size":[178,76]},
+    {"id":"broker","type":"messagebus","label":"Redis","brand":"redis","sublabel":"消息代理与缓存","pos":[626,420],"size":[178,76]},
+    {"id":"worker","type":"backend","label":"Celery","sublabel":"解析资料与生成索引","pos":[918,420],"size":[178,76]}
+  ],
+  "connections":[
+    {"from":"shell","to":"web","label":"加载界面","variant":"emphasis"},
+    {"from":"browser","to":"web","label":"访问网页"},
+    {"from":"web","to":"api","label":"HTTP API","variant":"emphasis"},
+    {"from":"api","to":"store","label":"事务读写","variant":"emphasis"},
+    {"from":"phone","to":"local","label":"本机读写"},
+    {"from":"phone","to":"lan","label":"AES-GCM","variant":"security"},
+    {"from":"lan","to":"api","label":"校验设备","labelDy":67,"variant":"security"},
+    {"from":"api","to":"broker","label":"提交任务","labelDy":67,"variant":"dashed"},
+    {"from":"broker","to":"worker","label":"分发任务","variant":"dashed"},
+    {"from":"worker","to":"store","label":"写回结果"}
+  ],
+  "cards":[
+    {"dot":"cyan","title":"同一套工作台","items":["桌面端复用 Web 界面，另提供本机录音和备份。"]},
+    {"dot":"emerald","title":"两种部署方式","items":["共享版用 Docker 启动服务。Mac 独立版将服务打包到本机。"]},
+    {"dot":"violet","title":"手机可独立使用","items":["未配对时留在本机。配对后，冲突项保留给用户选择。"]}
+  ]
+}

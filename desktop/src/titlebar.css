@@ -1,0 +1,29 @@
+:root {
+  --titlebar-rail-width: 0px;
+  --titlebar-rail: linear-gradient(90deg, #324b5b, #375260 23%, #202c43 calc(100% - 1px), #455b6b calc(100% - 1px));
+  --titlebar-canvas: linear-gradient(90deg, #e8ebf1, #eff1f7 46px, #eff1f7 44%, #e5e7f0 100%);
+}
+
+:root[data-theme="dark"] {
+  --titlebar-rail: linear-gradient(90deg, #141b2d, #101728);
+  --titlebar-canvas: linear-gradient(90deg, #0b1020, #141a2c);
+}
+
+:root[data-theme="notebook"] {
+  --titlebar-rail: linear-gradient(90deg, #ebe2d4, #e4d8c7);
+  --titlebar-canvas: linear-gradient(90deg, #f4efe5, #eee5d7);
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+.window-drag-area {
+  height: 18px;
+  background:
+    var(--titlebar-rail) left / var(--titlebar-rail-width) 100% no-repeat,
+    var(--titlebar-canvas) right / calc(100% - var(--titlebar-rail-width)) 100% no-repeat;
+  user-select: none;
+  -webkit-app-region: drag;
+}

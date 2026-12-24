@@ -1,0 +1,42 @@
+{
+ "schema_version":1,"diagram_type":"architecture",
+ "meta":{"title":"Pilo Agent · 从一句话到一次可核对的变更","quality_profile":"showcase","viewBox":[1140,580],
+ "legend":{"entries":{"frontend":{"label":"交互界面"},"backend":{"label":"编排与执行"},"database":{"label":"工作空间"},"security":{"label":"审查与确认"},"external":{"label":"用户"}}},
+ "views":[
+ {"id":"talk","label":"问答与查证","focus":["stream","route","graph","lookup"],"note":"普通对话可以按需检索资料。检索尊重用户及项目范围。"},
+ {"id":"draft","label":"形成变更集","focus":["route","run","context","changes","policy"],"note":"主控读取授权范围内的任务，生成修改前后的差异，再按风险决定是否放行。"},
+ {"id":"write","label":"确认、执行与撤销","focus":["policy","approval","executor","verify","undo"],"note":"确认绑定当前预览。执行前重新校验，写入后回读。撤销时检查后续修改。"}
+ ]},
+ "components":[
+ {"id":"stream","type":"frontend","label":"工作台对话","sublabel":"SSE · /api/v1/agent/stream","pos":[42,44],"size":[178,76]},
+ {"id":"route","type":"backend","label":"意图与权限","sublabel":"route_turn · 会话偏好","pos":[334,44],"size":[178,76]},
+ {"id":"graph","type":"backend","label":"对话上下文","sublabel":"LangGraph · 问答","pos":[626,44],"size":[178,76]},
+ {"id":"lookup","type":"database","label":"资料检索","sublabel":"向量与关键词","pos":[918,44],"size":[178,76]},
+ {"id":"context","type":"database","label":"任务上下文","sublabel":"所属项目 · 日期 · 版本","pos":[42,232],"size":[178,76]},
+ {"id":"run","type":"backend","label":"AgentRun","sublabel":"步骤依赖与执行预算","pos":[334,232],"size":[178,76]},
+ {"id":"changes","type":"backend","label":"ChangeSet","sublabel":"逐项列出修改前后值","pos":[626,232],"size":[178,76]},
+ {"id":"policy","type":"security","label":"风险审查","sublabel":"拦截冲突与越权操作","pos":[918,232],"size":[178,76]},
+ {"id":"approval","type":"external","label":"用户确认","sublabel":"核对、调整或拒绝","pos":[918,420],"size":[178,76]},
+ {"id":"executor","type":"security","label":"执行器","sublabel":"核对审批与前置条件","pos":[626,420],"size":[178,76]},
+ {"id":"verify","type":"backend","label":"回读验证","sublabel":"比对目标值与实际值","pos":[334,420],"size":[178,76]},
+ {"id":"undo","type":"backend","label":"撤销变更","sublabel":"检查现状后补偿","pos":[42,420],"size":[178,76]}
+ ],
+ "connections":[
+ {"from":"stream","to":"route","label":"解析本轮","variant":"emphasis"},
+ {"from":"route","to":"graph","label":"普通问答"},
+ {"from":"graph","to":"lookup","label":"按需查询","variant":"dashed"},
+ {"from":"route","to":"run","label":"行动请求","labelDy":69,"variant":"emphasis","fromSide":"bottom","toSide":"top"},
+ {"from":"run","to":"context","label":"限定范围"},
+ {"from":"run","to":"changes","label":"生成预览","variant":"emphasis"},
+ {"from":"changes","to":"policy","label":"评估影响","variant":"security"},
+ {"from":"policy","to":"approval","label":"等待审批","labelDy":69,"variant":"security","fromSide":"bottom","toSide":"top"},
+ {"from":"approval","to":"executor","label":"批准本版","variant":"emphasis"},
+ {"from":"executor","to":"verify","label":"应用变更","variant":"emphasis"},
+ {"from":"verify","to":"undo","label":"用户请求","variant":"dashed"}
+ ],
+ "cards":[
+ {"dot":"cyan","title":"先明确对象","items":["两条任务分别改期时，任一名称有歧义就不生成部分变更。"]},
+ {"dot":"rose","title":"批准有范围","items":["审批关联变更内容和审查结论。预览变化后，旧批准失效。"]},
+ {"dot":"emerald","title":"以实际数据为准","items":["执行器回读任务。若用户随后手动改过，撤销需要重新核对。"]}
+ ]
+}

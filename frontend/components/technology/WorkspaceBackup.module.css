@@ -1,0 +1,17 @@
+.card > header:has([aria-expanded="false"]) { padding-bottom: 0 !important; border-bottom: 0 !important; }
+.card .body { border: 0; color: var(--workspace-secondary); font-size: 12px; line-height: 1.7; }
+.body > p { margin: 14px 0; max-width: 68ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.card .actions button:first-child { color: var(--workspace-accent); background: var(--workspace-accent-soft); }
+.body button:hover:enabled { border-color: var(--workspace-accent); }
+.body button:disabled { opacity: .6; cursor: wait; }
+.body button:focus-visible { outline: 2px solid var(--workspace-accent); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .actions button { flex: 1 1 auto; }
+  .card .body > div:global(.privacy-data-row) { grid-template-columns: 1fr auto; }
+  .card .body > div:global(.privacy-data-row) > button { min-width: 0; width: auto; }
+}
+.card > header > button { white-space: nowrap; width: max-content; min-width: 76px; }
+@media (max-width: 560px) {
+  .card > header > button { grid-column: 2; justify-self: start; }
+}

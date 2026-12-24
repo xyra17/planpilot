@@ -1,0 +1,197 @@
+/* Desktop workspaces can paint through to the native window edge. */
+html[data-planpilot-mac-titlebar] .app-shell {
+  --planpilot-desktop-workspace-titlebar: 1;
+}
+
+html[data-planpilot-workspace-titlebar] .app-shell::before {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 31;
+  height: var(--planpilot-workspace-top-inset, 0px);
+  content: "";
+  -webkit-app-region: drag;
+}
+
+/* Keep one quiet boundary at the native window edge. */
+html[data-planpilot-workspace-titlebar] .app-shell::after {
+  position: fixed;
+  inset: 0;
+  z-index: 32;
+  pointer-events: none;
+  content: "";
+  border: 1px solid color-mix(in srgb, var(--workspace-secondary) 28%, transparent);
+  border-radius: 11px;
+}
+
+html[data-planpilot-workspace-titlebar][data-theme="default"] .app-shell > .app-main {
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--workspace-secondary) 12%, transparent), transparent 52%),
+    linear-gradient(155deg, var(--workspace-panel), var(--workspace-bg) 62%);
+}
+
+html[data-planpilot-workspace-titlebar] .app-shell > .sidebar > .sidebar-head {
+  margin-block-start: var(--planpilot-workspace-rail-inset, 0px);
+}
+
+@media (max-width: 980px) {
+  html[data-planpilot-workspace-titlebar] .app-shell .mobile-menu.shell-mobile-menu {
+    margin-block-start: var(--planpilot-workspace-rail-inset, 0px);
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell .page-content:not(:has(> :is(.companion-workspace, .tech-goal-workspace-scope))) {
+    padding-top: calc(64px + var(--planpilot-workspace-rail-inset, 0px)) !important;
+  }
+}
+
+@media (min-width: 981px) {
+  html[data-planpilot-workspace-titlebar] .app-shell {
+    --planpilot-workspace-bottom-gutter: 10px;
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell .page-content:not(:has(> :is(.companion-workspace, .tech-goal-workspace-scope))) {
+    padding-top: var(--planpilot-workspace-top-inset, 0px) !important;
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell .page-content:has(> :is(.companion-workspace, .tech-goal-workspace-scope)) {
+    padding-block: 0 !important;
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell .today-workspace-primary > .theme-lead {
+    margin-top: 0;
+    flex: none;
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell .page-content > .personalization-page {
+    padding-top: 0;
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell :is(.companion-workspace > .companion-commandbar, .tech-goal-workspace-scope .goal-detail-header) {
+    margin-top: var(--planpilot-workspace-top-inset, 0px);
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell .page-content:has(> :is(.dashboard-page, .tech-goals-page, .knowledge-reference-page, .tech-notes-migrated)) {
+    display: flex;
+    height: 100dvh;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: var(--planpilot-workspace-bottom-gutter) !important;
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell .page-content > :is(.dashboard-page, .tech-goals-page, .knowledge-reference-page, .tech-notes-migrated) {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    flex: 1 1 auto;
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell .page-content > .dashboard-page {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell > .app-main > .page-content:has(> .dashboard-page > .today-workspace-primary) {
+    --dashboard-frame-gap: max(16px, var(--planpilot-workspace-top-inset, 0px));
+    --dashboard-frame-tint: color-mix(in srgb, var(--workspace-accent) 72%, #80b5d8);
+    --dashboard-frame-highlight: color-mix(in srgb, white 32%, transparent);
+    position: relative;
+    container-type: inline-size;
+    padding-inline: 0 !important;
+    padding-block: var(--dashboard-frame-gap) !important;
+    background:
+      linear-gradient(180deg, var(--dashboard-frame-highlight), transparent 28%, transparent 73%, color-mix(in srgb, var(--dashboard-frame-tint) 13%, transparent)),
+      radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--dashboard-frame-tint) 31%, var(--workspace-panel)), transparent 51%),
+      linear-gradient(130deg, var(--workspace-panel), var(--workspace-bg) 66%, color-mix(in srgb, var(--workspace-bg) 78%, var(--dashboard-frame-tint)));
+    box-shadow:
+      inset 0 1px 0 var(--dashboard-frame-highlight),
+      inset 0 -1px 0 color-mix(in srgb, var(--workspace-secondary) 26%, transparent);
+  }
+
+  /* The reflection sits inside the workspace gutter and follows all four edges. */
+  html[data-planpilot-workspace-titlebar] .app-shell > .app-main > .page-content:has(> .dashboard-page > .today-workspace-primary)::before {
+    position: absolute;
+    inset: 5px;
+    z-index: 1;
+    padding: 2px;
+    border-radius: 12px;
+    content: "";
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--dashboard-frame-tint) 86%, white), transparent 71%)
+        100% 0 / 220px 155px no-repeat,
+      linear-gradient(145deg, color-mix(in srgb, var(--dashboard-frame-tint) 55%, transparent), transparent 34%, transparent 58%, color-mix(in srgb, var(--dashboard-frame-tint) 42%, transparent));
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell .page-content > .dashboard-page:has(> .today-workspace-primary) {
+    scrollbar-width: thin;
+  }
+
+  /* Measure from the full workspace width so a classic scrollbar fits inside
+     the right gutter without pushing the card edge inward. */
+  html[data-planpilot-workspace-titlebar] .app-shell .dashboard-page:has(> .today-workspace-primary) > :is(.today-workspace-primary, .coach-strip) {
+    width: calc(100cqw - 2 * var(--dashboard-frame-gap));
+    margin-inline: var(--dashboard-frame-gap) 0;
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell .today-workspace-primary {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell .today-workspace-primary > .workspace-grid {
+    min-height: 0;
+    flex: 1 1 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell .today-workspace-primary > .workspace-grid > :is(.today-panel, .rhythm-panel) {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell .page-content > .companion-workspace {
+    padding-bottom: var(--planpilot-workspace-bottom-gutter);
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell .companion-workspace .companion-input-dock {
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 981px) and (prefers-reduced-motion: no-preference) {
+  html[data-planpilot-workspace-titlebar] .app-shell > .app-main > .page-content:has(> .dashboard-page > .today-workspace-primary)::before {
+    animation: dashboard-frame-reflection 1800ms ease-out both;
+  }
+
+  html[data-planpilot-workspace-titlebar] .app-shell > .app-main > .page-content:has(> .dashboard-page > .today-workspace-primary)::after {
+    position: absolute;
+    inset: 5px;
+    z-index: 1;
+    padding: 5px;
+    border-radius: 12px;
+    content: "";
+    pointer-events: none;
+    opacity: var(--frame-spot-opacity, 0);
+    background:
+      radial-gradient(ellipse 38px 30px at calc(var(--frame-spot-x, 0px) - 5px) calc(var(--frame-spot-y, 0px) - 5px),
+        white, color-mix(in srgb, white 74%, var(--dashboard-frame-tint)) 38%, transparent 96%),
+      radial-gradient(ellipse 142px 105px at calc(var(--frame-spot-x, 0px) - 5px) calc(var(--frame-spot-y, 0px) - 5px),
+        var(--dashboard-frame-tint), transparent 92%);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    transition: opacity 160ms ease-out;
+  }
+}
+
+html[data-theme="dark"][data-planpilot-workspace-titlebar] .app-shell > .app-main > .page-content:has(> .dashboard-page > .today-workspace-primary) {
+  --dashboard-frame-highlight: rgb(255 255 255 / 6%);
+}
+
+@keyframes dashboard-frame-reflection {
+  from { background-position: 30% -74px, 0 0; }
+  55% { background-position: 100% -50px, 0 0; }
+  to { background-position: 100% 0, 0 0; }
+}

@@ -1,0 +1,49 @@
+.editor, .list, .evidence, .meta {
+  --ink: var(--workspace-text, currentColor);
+  --muted: var(--workspace-secondary, currentColor);
+  --line: var(--workspace-border, color-mix(in srgb, currentColor 20%, transparent));
+  --accent: var(--workspace-accent, #557eca);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.editor { margin: 12px 0; width: min(100%, 480px); color: var(--ink); }
+.editor textarea, .editor select {
+  background: var(--workspace-panel, transparent);
+  color: inherit;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 6px 9px;
+}
+.editor textarea { display: block; margin: 9px 0; width: 100%; resize: vertical; font-size: 15px; }
+.editor select { min-height: 38px; margin-right: auto; max-width: 100%; }
+.meta, .actions, .list h2, .row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; }
+.meta, .before, .evidence { color: var(--muted); font-size: 12px; }
+.meta strong, .meta svg, .list h2 svg, .evidence a, .meta a { color: var(--accent); }
+.before, .evidence, .evidence > div, .meta[role] { margin-top: 8px; }
+.evidence summary { cursor: pointer; padding: 6px 0; }
+.evidence > div { color: var(--ink); font-size: 14px; }
+.evidence small { color: var(--muted); }
+.actions { gap: 5px; }
+.actions button, .list [role="alert"] button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 0 10px; min-height: 38px; border: none; border-radius: 9px;
+  background: transparent; color: var(--muted); font: inherit; cursor: pointer;
+}
+.actions button:hover { background: var(--workspace-hover, color-mix(in srgb,currentColor 8%,transparent)); }
+.actions button.save { background: var(--accent); color: white; font-weight: 600; }
+.actions button:disabled { opacity: .55; cursor: default; }
+.editor [role="alert"], .list [role="alert"] { color: var(--workspace-danger, #ce5865); }
+.list { padding: 24px 0; color: var(--ink); border-bottom: 1px solid var(--line); }
+.list h2 { font-size: 18px; margin: 0 0 5px; }
+.list h2 small, .list [role="status"] { color: var(--muted); font-size: 13px; }
+.row { justify-content: space-between; margin-top: 16px; padding: 14px 0 0; border-top: 1px solid var(--line); }
+.row > div:first-child { flex: 1 1 260px; min-width: 0; }
+.row strong { display: block; margin-top: 4px; font-size: 15px; font-weight: 550; }
+@media (max-width: 500px) {
+  .actions button { min-height: 44px; padding: 0 7px; }
+  .editor textarea { font-size: 16px; }
+  .row .actions { margin-left: auto; }
+}

@@ -1,0 +1,862 @@
+.work-follow-up-selection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 40px;
+  padding-block: 4px;
+  margin-block-end: 8px;
+  border-bottom: 1px solid var(--goal-tech-border);
+  color: var(--goal-tech-muted);
+  font-size: 12px;
+}
+
+.work-follow-up-selection span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.work-follow-up-selection button {
+  flex: none;
+  color: var(--goal-tech-accent);
+}
+
+.app-shell .is-work-item .goal-work-desk {
+  background: transparent;
+  border: 0;
+}
+
+.app-shell .is-work-item .is-task-view > div:not([hidden]) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.app-shell .tech-goal-workspace-scope .is-work-item .goal-detail-heading-row {
+  min-height: 60px;
+  padding-block: 12px 2px;
+}
+
+.app-shell .is-work-item .goal-work-desk-heading {
+  padding-inline: clamp(12px, 2.5vw, 28px);
+  border-bottom: 0;
+}
+
+.app-shell .is-work-item .goal-work-desk-views {
+  gap: clamp(4px, 2vw, 22px);
+}
+
+.app-shell .is-work-item .goal-work-desk-views a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 52px;
+  padding-inline: 7px;
+  border-block-end: 2px solid transparent;
+  color: var(--workspace-secondary);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.app-shell .is-work-item .goal-work-desk-views a[aria-current] {
+  border-color: var(--workspace-accent);
+  color: var(--workspace-accent);
+}
+
+.app-shell .is-work-item .goal-work-desk-views a:hover {
+  color: var(--workspace-accent);
+}
+
+.app-shell .is-work-item .goal-work-desk-body:not([hidden]) {
+  grid-template-columns: minmax(0, 1fr) clamp(292px, 34%, 356px);
+  gap: 14px;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.app-shell .is-work-item .goal-work-task-pane.goals-list-panel {
+  height: auto;
+  align-self: stretch;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  padding: 18px;
+}
+
+.app-shell .is-work-item .goal-tasks-workspace.work-task-list {
+  flex: 1 0 auto;
+  min-height: 0;
+  padding: 0;
+}
+
+.app-shell .is-work-item .work-list-empty {
+  margin-top: clamp(20px, 6vh, 64px);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.app-shell .is-work-item .work-list-empty a {
+  color: var(--workspace-accent);
+}
+
+.app-shell .is-work-item .work-list-empty a:hover {
+  text-decoration: underline;
+}
+
+.app-shell .is-work-item :is(.work-task-list, .work-follow-up-panel, .work-source-section) {
+  min-width: 0;
+  color: var(--workspace-text);
+}
+
+.app-shell .is-work-item .work-follow-up-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.app-shell .is-work-item .work-follow-up-details {
+  flex: 1;
+}
+
+.app-shell .is-work-item .work-follow-up-panel .goal-insight-panel {
+  overflow: visible;
+}
+
+.app-shell .is-work-item .work-follow-up-panel h2 {
+  margin-bottom: 12px;
+  color: var(--workspace-text);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.app-shell .is-work-item .work-follow-up-panel .work-item-progress .goal-donut-layout {
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.app-shell .is-work-item .work-follow-up-panel .work-item-progress .goal-donut {
+  width: 92px;
+  height: 92px;
+}
+
+.app-shell .is-work-item .work-follow-up-panel .work-item-progress .goal-donut::before {
+  width: 70px;
+  height: 70px;
+}
+
+.app-shell .is-work-item .work-follow-up-panel .work-item-progress .goal-donut strong {
+  font-size: 20px;
+}
+
+.app-shell .is-work-item .work-section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-width: 0;
+  margin-block-end: 16px;
+}
+
+.app-shell .is-work-item .work-section-heading h2 {
+  margin: 0;
+  color: var(--workspace-text);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.app-shell .is-work-item .work-section-heading p {
+  margin-block-start: 3px;
+  color: var(--workspace-secondary);
+  font-size: 12px;
+}
+
+.app-shell .is-work-item .goal-work-primary {
+  flex-shrink: 0;
+}
+
+.app-shell .is-work-item .work-list-toolbar {
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.app-shell .is-work-item .work-list-toolbar .work-new-task {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 35px;
+  padding: 0 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+@media (min-width: 921px) {
+  .app-shell .is-work-item .goal-tasks-workspace.work-task-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-shell .is-work-item .work-list-scroll {
+    flex: 1 1 auto;
+    min-height: 196px;
+    max-height: max(196px, 100dvh - 350px);
+    overflow: auto;
+    scrollbar-width: none;
+    margin: -3px;
+    padding: 3px;
+  }
+}
+
+@media (min-width: 921px) and (max-width: 1100px) {
+  .app-shell .is-work-item .work-list-toolbar .work-task-filters button {
+    padding-inline: 7px;
+  }
+
+  .app-shell .is-work-item .work-list-toolbar {
+    column-gap: 8px;
+  }
+
+  .app-shell .is-work-item .work-list-toolbar .work-new-task {
+    padding-inline: 9px;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell .is-work-item .work-list-toolbar .work-task-filters {
+    order: 3;
+    width: 100%;
+  }
+
+  .app-shell .is-work-item .work-list-toolbar .work-task-filters button {
+    flex: 1;
+  }
+}
+
+.app-shell .is-work-item .work-quick-entry .primary-action:disabled,
+.app-shell .is-work-item .work-follow-up-form .primary-action:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.app-shell .is-work-item .work-task-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 4px;
+  color: var(--workspace-secondary);
+  font-size: 13px;
+}
+
+.app-shell .is-work-item .work-task-placeholder > svg {
+  flex: none;
+  color: var(--workspace-accent);
+}
+
+.app-shell .is-work-item .work-task-placeholder strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--workspace-text);
+  font-weight: 650;
+}
+
+.app-shell .is-work-item .work-task-rows > .goal-task-item {
+  min-width: 0;
+  margin-top: 8px;
+  border: 1px solid var(--workspace-border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--workspace-panel-subtle) 58%, var(--workspace-panel));
+  overflow-wrap: anywhere;
+}
+
+.app-shell .is-work-item .work-task-rows .goal-task-meta {
+  color: var(--workspace-secondary);
+}
+
+.app-shell .is-work-item .work-calendar-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 12px;
+  color: var(--workspace-secondary);
+  font-size: 12px;
+}
+
+.app-shell .is-work-item .work-calendar-caption h3 {
+  color: var(--workspace-text);
+  font-weight: 650;
+}
+
+.app-shell .is-work-item :is(.work-task-composer, .work-follow-up-form) {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--workspace-border);
+  border-radius: 8px;
+  background: var(--workspace-panel);
+}
+
+.app-shell .is-work-item .work-task-composer {
+  margin-block-end: 12px;
+  padding: 0;
+  border: 0;
+}
+
+.app-shell .is-work-item .work-list-toolbar h2 small {
+  margin-inline-start: 8px;
+  color: var(--workspace-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.app-shell .is-work-item .work-task-filters {
+  display: flex;
+  padding: 3px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--workspace-border) 40%, var(--workspace-panel));
+}
+
+.app-shell .is-work-item .work-task-filters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding-inline: 14px;
+  border-radius: 8px;
+  color: var(--workspace-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.app-shell .is-work-item .work-task-filters button:hover {
+  color: var(--workspace-accent);
+}
+
+.app-shell .is-work-item .work-task-filters button.is-active {
+  background: var(--workspace-panel);
+  box-shadow: 0 1px 5px rgb(30 36 72 / 12%);
+  color: var(--workspace-accent);
+  font-weight: 650;
+}
+
+.app-shell .is-work-item .work-quick-entry {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid var(--workspace-border);
+  border-radius: 12px;
+  background: var(--workspace-panel);
+}
+
+.app-shell .is-work-item .work-quick-entry:focus-within {
+  border-color: var(--workspace-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--workspace-accent) 10%, transparent);
+}
+
+.app-shell .is-work-item .work-task-composer .work-quick-entry > input {
+  flex: 1;
+  padding-inline: 10px;
+  border: 0;
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+  font-size: 14px;
+}
+
+.app-shell .is-work-item .work-quick-entry .primary-action {
+  flex-shrink: 0;
+  min-height: 35px;
+  padding-inline: 14px;
+  border-radius: 8px;
+  box-shadow: none;
+  font-size: 13px;
+}
+
+.app-shell .is-work-item :is(.work-task-composer, .work-follow-up-form) :is(label, .work-date-field) {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: var(--workspace-secondary);
+  font-size: 12px;
+}
+
+.app-shell .is-work-item :is(.work-task-composer, .work-follow-up-form) :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 5px 8px;
+  border: 1px solid var(--workspace-border-strong, var(--workspace-border));
+  border-radius: 7px;
+  background: var(--workspace-panel);
+  color: var(--workspace-text);
+}
+
+.app-shell .is-work-item .work-task-composer-options {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(154px, 1.3fr) minmax(64px, 1fr) minmax(58px, .9fr);
+  gap: 8px;
+}
+
+.app-shell .is-work-item .work-task-composer-options label > :is(input, select) {
+  height: 42px;
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--workspace-panel-subtle);
+}
+
+.app-shell .is-work-item .work-task-composer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.app-shell .is-work-item :is(.work-follow-up-panel, .work-task-composer) [role="alert"] {
+  color: var(--workspace-danger, #b84343);
+  font-size: 12px;
+}
+
+.app-shell .is-work-item .work-follow-up-row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 9px;
+  padding-block: 12px;
+  border-top: 1px solid var(--workspace-border);
+  color: var(--workspace-secondary);
+  overflow-wrap: anywhere;
+}
+
+.app-shell .is-work-item .work-follow-up-row > svg {
+  margin-block-start: 2px;
+}
+
+.app-shell .is-work-item .work-follow-up-row h3 {
+  margin-bottom: 4px;
+  color: var(--workspace-text);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.app-shell .is-work-item .work-follow-up-row :is(p, time, .work-next-task-date) {
+  color: var(--workspace-secondary);
+  font-size: 12px;
+}
+
+.app-shell .is-work-item .work-follow-up-row .work-follow-up-value {
+  color: var(--workspace-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.app-shell .is-work-item .work-follow-up-blocker > svg {
+  color: color-mix(in srgb, var(--workspace-warning, #b87820) 80%, var(--workspace-text));
+}
+
+.app-shell .is-work-item .work-next-task-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+}
+
+.app-shell .is-work-item :is(.work-next-task-date, .goal-work-reply-actions) .goal-work-quiet {
+  padding-inline: 4px;
+  color: var(--workspace-accent);
+}
+
+.app-shell .is-work-item .work-follow-up-panel > [role="status"] {
+  margin-block-end: 10px;
+  color: var(--workspace-secondary);
+  font-size: 12px;
+}
+
+.app-shell .is-work-item .work-task-analysis {
+  flex: none;
+  margin-top: 14px;
+  border-top: 1px solid var(--workspace-border);
+}
+
+.app-shell .is-work-item .work-task-analysis > summary small {
+  margin-inline-start: auto;
+  text-align: end;
+  color: var(--workspace-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.app-shell .is-work-item .work-task-analysis > summary span {
+  flex-shrink: 0;
+}
+
+.app-shell .is-work-item .work-task-analysis .goal-execution > progress {
+  width: 100%;
+  height: 5px;
+  appearance: none;
+  border: none;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--workspace-border);
+  accent-color: var(--workspace-accent);
+}
+
+.work-task-analysis progress::-webkit-progress-bar {
+  background: var(--workspace-border);
+}
+
+.work-task-analysis progress::-webkit-progress-value {
+  background: var(--workspace-accent);
+}
+
+.work-task-analysis progress::-moz-progress-bar {
+  background: var(--workspace-accent);
+}
+
+.app-shell .tech-goal-workspace-scope .is-work-item .work-task-analysis .goal-work-chart-pane .goal-execution {
+  padding: 0;
+}
+
+.app-shell .is-work-item .work-task-analysis .goal-execution-week-chart > button > small {
+  white-space: nowrap;
+}
+
+.app-shell .is-work-item .work-task-analysis .goal-execution-week-track > :is(i, em) {
+  max-height: calc(100% - 8px);
+}
+
+.app-shell .is-work-item .work-task-analysis > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding-top: 6px;
+  cursor: pointer;
+  color: var(--workspace-text);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.app-shell .is-work-item .work-task-analysis > summary::-webkit-details-marker {
+  display: none;
+}
+
+.app-shell .is-work-item .work-task-analysis > summary > svg:last-child {
+  transform: rotate(180deg);
+  flex-shrink: 0;
+  color: var(--workspace-secondary);
+}
+
+.app-shell .is-work-item .work-task-analysis[open] > summary {
+  visibility: hidden;
+}
+
+.app-shell .is-work-item .work-analysis-close {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: -4px 0 6px auto;
+  padding: 4px;
+  font-size: 12px;
+  color: var(--workspace-secondary);
+}
+
+.app-shell .is-work-item .work-analysis-close:hover {
+  color: var(--workspace-accent);
+}
+
+.app-shell .is-work-item .work-task-analysis > .goal-work-chart-pane {
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 10px;
+  z-index: 8;
+  max-height: min(58dvh, 440px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--workspace-border);
+  background: var(--workspace-panel);
+  box-shadow: 0 10px 32px rgb(20 27 57 / 16%);
+}
+
+.app-shell .is-work-item .work-item-sources {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.app-shell .is-work-item :is(.work-item-sources, .work-plan-layout) .work-section-heading {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.app-shell .is-work-item .goal-work-plan-pane.goals-list-panel {
+  height: auto;
+  padding: 18px;
+}
+
+.app-shell .is-work-item .work-panel-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: clamp(24px, 5vh, 54px) 0;
+  color: var(--workspace-secondary);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+.app-shell .is-work-item .work-panel-empty > span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 6px;
+  border-radius: 15px;
+  color: var(--workspace-accent);
+  background: color-mix(in srgb, var(--workspace-accent) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--workspace-accent) 15%, transparent);
+}
+
+.app-shell .is-work-item .work-panel-empty strong {
+  color: var(--workspace-text);
+  font-size: 15px;
+}
+
+.app-shell .is-work-item .work-panel-empty .primary-action {
+  margin-top: 10px;
+}
+
+.app-shell .is-work-item .work-source-import {
+  margin-inline-start: auto;
+  color: var(--workspace-accent);
+}
+
+.app-shell .is-work-item .work-plan-schedule dl > div,
+.app-shell .is-work-item .work-plan-schedule dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-shell .is-work-item .work-plan-schedule dl > div {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  border-top: 1px solid var(--workspace-border);
+  color: var(--workspace-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-shell .is-work-item .work-plan-schedule :is(dt, p) {
+  color: var(--workspace-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.app-shell .is-work-item .work-plan-schedule p {
+  margin-top: 12px;
+}
+
+.app-shell .is-work-item :is(.work-plan-task-title, .plan-phase-title) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.app-shell .is-work-item .goal-plan-overview-actions {
+  flex-wrap: wrap;
+}
+
+.app-shell .is-work-item .work-source-empty {
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--workspace-border);
+  color: var(--workspace-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.app-shell .is-work-item .work-source-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app-shell .is-work-item .work-source-list a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  min-height: 50px;
+  background: color-mix(in srgb, var(--workspace-accent) 3%, transparent);
+  border: 1px solid var(--workspace-border);
+  border-radius: 11px;
+  color: var(--workspace-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-shell .is-work-item .work-source-list a:hover {
+  background: var(--workspace-hover);
+}
+
+.app-shell .is-work-item .work-source-list a > svg {
+  flex: none;
+  color: var(--workspace-secondary);
+}
+
+.app-shell .is-work-item .work-source-list a > span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell .is-work-item .work-source-list a > small {
+  flex: none;
+  color: var(--workspace-secondary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.app-shell .is-work-item .work-source-more {
+  margin-top: 6px;
+}
+
+.app-shell .is-work-item :is(.goal-work-desk-views a, .work-task-filters button, .work-task-analysis summary, .work-source-list a, .work-task-composer input, .work-task-composer select, .work-follow-up-form input):focus-visible {
+  outline: 2px solid var(--workspace-accent);
+  outline-offset: 1px;
+}
+
+.app-shell .is-work-item .goal-work-desk-views a:focus-visible {
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+
+.app-shell .tech-goal-form-page.is-compact-work-dialog .work-create-details:not([hidden]) {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .work-create-details .tech-goal-contract-step {
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .work-create-details .tech-goal-contract-grid {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+@media (max-height: 680px) {
+  .app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog:has(.work-create-details:not([hidden])) :is(.tech-goal-name-step, .tech-work-item-form > .tech-goal-contract-step) {
+    margin-block: 9px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .work-create-details .tech-goal-contract-grid {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 920px) {
+  .app-shell .is-work-item .goal-work-desk-body:not([hidden]),
+  .app-shell .is-work-item .work-item-sources {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+@media (max-width: 560px) {
+  .app-shell .tech-goal-workspace-scope .is-work-item .goal-detail-heading-row {
+    padding-inline-start: 36px;
+  }
+
+  .app-shell .is-work-item .work-quick-entry:has([type="submit"]) {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .app-shell .is-work-item .work-quick-entry:has([type="submit"]) input {
+    flex-basis: 100%;
+  }
+
+  .app-shell .is-work-item .goals-list-panel .work-task-filters button {
+    min-width: 42px;
+    padding-inline: 6px;
+  }
+
+  .app-shell .is-work-item .goal-work-desk-views a {
+    gap: 5px;
+    min-height: 46px;
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+
+  .app-shell .is-work-item .goal-work-desk-views a > svg {
+    width: 14px;
+  }
+
+  .app-shell .is-work-item .work-task-composer-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-shell .is-work-item .work-task-composer-options .work-date-field {
+    grid-column: 1 / -1;
+  }
+
+  .app-shell .is-work-item .goal-plan-task > div {
+    flex-wrap: wrap;
+  }
+
+  .app-shell .is-work-item .goal-plan-task .work-plan-task-title {
+    order: -1;
+    flex-basis: 100%;
+  }
+
+  .app-shell .is-work-item .work-source-list a {
+    flex-wrap: wrap;
+  }
+}
+
+.app-shell .workspace-page-title .work-item-return-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  color: var(--workspace-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.app-shell .workspace-page-title .work-item-return-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

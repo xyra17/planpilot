@@ -1,0 +1,13 @@
+node_modules/
+www/app.js
+www/app.js.LEGAL.txt
+release/
+*.keystore
+*.jks
+
+/preview/*
+!/preview/.gitkeep
+*.mobileprovision
+*.p12
+GoogleService-Info.plist
+google-services.json

@@ -1,0 +1,69 @@
+/* Minimal host styles when the mobile shell is absent. */
+.journal-sample {
+  color: var(--ink);
+  font:
+    16px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Noto Sans SC',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.journal-sample *,
+.journal-sample *::before,
+.journal-sample *::after {
+  box-sizing: border-box;
+}
+.journal-sample .library {
+  background: var(--paper);
+}
+.journal-sample header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.journal-sample button {
+  border: 0;
+  background: none;
+  min-height: 44px;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.journal-sample button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.journal-sample .noteWrap {
+  position: relative;
+}
+.journal-sample .note {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.journal-sample .note span {
+  white-space: pre-line;
+}
+.journal-sample .noteMeta {
+  color: var(--accent);
+}
+.journal-sample [data-from-note] {
+  position: absolute;
+  right: 0;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+}
+.journal-sample [data-from-note] svg {
+  width: 16px;
+  stroke-width: 1.8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journal-sample .note {
+    transition: transform 0.16s;
+  }
+}

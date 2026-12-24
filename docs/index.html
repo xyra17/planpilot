@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlanPilot · 交互架构图</title>
+<meta name="description" content="探索 Pilo Agent 的行动审批、PlanPilot 多端架构和离线同步，试用手机工作台。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0d1b;color:#f4f5ff;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}main,header,footer{margin:auto;width:min(1130px,90vw)}header,footer{display:flex;align-items:center;justify-content:space-between;padding:26px 0;gap:18px}header{border-bottom:1px solid #262c43}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #90f2df;outline-offset:6px}header b{font-size:23px;letter-spacing:-1px}nav{display:flex;gap:26px;font-size:14px}nav a:hover,footer a:hover{color:#91eedb}h1,h2,p{margin:0}h1{font-size:clamp(36px,5.2vw,72px);letter-spacing:-.04em;line-height:1.2;margin:13px 0 18px}h1 span,.num{color:#87ebd5}.intro{padding:70px 0 52px}.intro p{font-size:18px;color:#aab4d0;max-width:720px}.num{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:1px}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:28px}article{border:1px solid #292f49;background:#101629;overflow:hidden;border-radius:20px;transition:border-color .25s}article:hover{border-color:#75cbbd}article a{display:block;padding:26px}article a:focus-visible{outline-offset:-5px}h2{font-size:clamp(20px,2.1vw,29px);line-height:1.45;letter-spacing:-.02em;margin:9px 0}article p{color:#b5bdd4;margin-bottom:20px}article img{width:100%;height:auto;display:block;border-radius:10px}article h2 span{float:right;font-weight:400;color:#87ebd5}.feature{grid-column:1/-1}.feature img{max-height:465px;object-fit:contain;background:#0a1020}.tall img{aspect-ratio:2.06;object-fit:contain;background:#0a1020}footer{font-size:14px;color:#b5bdd4;padding:40px 0 55px}footer a{color:#87ebd5}@media(max-width:760px){.gallery{grid-template-columns:1fr;gap:18px}.intro{padding:42px 0 32px}.intro p{font-size:16px}article a{padding:18px}nav{gap:14px}header b{font-size:20px}footer{flex-wrap:wrap}}
+.case{grid-column:1/-1;padding:30px 28px 32px;border:1px solid #32405a;border-radius:20px;background:linear-gradient(120deg,#141e32,#121629 75%)}blockquote{margin:14px 0 22px;color:#ced8ef;font-size:18px;line-height:1.8}.choices{display:flex;gap:6px;border-radius:12px;background:#080e20;width:fit-content;padding:5px}.choices button{font:inherit;font-size:15px;cursor:pointer;border:0;background:transparent;color:#b4bfd9;border-radius:8px;padding:8px 17px}.choices button[aria-pressed=true]{background:#94ead8;color:#0a282c;font-weight:650}.choices button:focus-visible{outline:2px solid white;outline-offset:2px}.outcome:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:26px 0 20px}.outcome div{border-top:1px solid #38415b;padding-top:17px}.outcome strong{color:#e7edff;font-size:17px}.outcome p{color:#b5bdd4;margin:8px 0 0}.evidence{color:#88e6d4;font-size:14px}.evidence:hover{text-decoration:underline}@media(max-width:760px){h1 span{display:block}h1{font-size:clamp(32px,9vw,44px)}.case{padding:20px 18px}.outcome:not([hidden]){grid-template-columns:1fr;gap:16px}.choices button{padding:8px 12px;font-size:14px}blockquote{font-size:16px}.case h2{font-size:21px}.outcome p{margin-top:4px}}
+</style>
+</head>
+<body>
+<header><b>PlanPilot</b><nav><a href="mobile.html">试用手机端 ↗</a><a href="https://github.com/xyra17/planpilot">GitHub ↗</a></nav></header>
+<main>
+<section class="intro"><div class="num">PLANPILOT　/　技术图解</div><h1>从一句话，<span>到一次改期。</span></h1><p>沿着四张交互图，看看 Pilo 何时查资料、何时停下来等你确认，以及手机里的修改如何回到电脑。点开任意图，可追踪节点、切换主题或导出图片。</p></section>
+<section class="gallery">
+<article class="feature"><a href="diagrams/agent.html"><div class="num">01　/　PILO AGENT</div><h2>哪些操作需要你点头？<span>↗</span></h2><p>从问答和行动的分流开始，依次查看变更预览、审批、回读和撤销。</p><img src="images/agent-dark.png" alt="Pilo Agent 的问答与行动分支"></a></article>
+<section class="case" aria-labelledby="case-title">
+  <div class="num">案例拆解　/　示例数据</div>
+  <h2 id="case-title">同一句请求，两种结果</h2>
+  <blockquote>“先查项目风险，再检索验收笔记，把逾期任务重新安排到明天，最后写一封催办邮件。”</blockquote>
+  <div class="choices" role="group" aria-label="选择项目情况">
+    <button type="button" aria-pressed="true" data-case="overdue">有一项逾期</button>
+    <button type="button" aria-pressed="false" data-case="clear">没有逾期任务</button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="outcome" id="overdue">
+      <div><strong>01　查证</strong><p>「确认验收范围」原定三天前完成，当前仍未完成。</p></div>
+      <div><strong>02　拟定改期</strong><p>预览显示「三天前 → 明天」。未确认之前，任务保留原日期。</p></div>
+      <div><strong>03　等待确认</strong><p>可查看催办邮件草稿。改期需要你批准，邮件不会自动发送。</p></div>
+    </div>
+    <div class="outcome" id="clear" hidden>
+      <div><strong>01　查证</strong><p>检查项目任务和验收笔记后，没有找到需要改期的逾期任务。</p></div>
+      <div><strong>02　跳过重排</strong><p>保留现有日程，不把其他待办移到明天，也不生成空审批。</p></div>
+      <div><strong>03　交付草稿</strong><p>催办邮件草稿仍然可用。没有需要批准的任务变更，本次运行完成。</p></div>
+    </div>
+  </div>
+  <a class="evidence" href="https://github.com/xyra17/planpilot/blob/main/backend/tests/test_agent_investigation.py#L231">查看覆盖两个分支的测试 ↗</a>
+</section>
+<script>
+const choices = document.querySelectorAll('[data-case]');
+for (const choice of choices) choice.addEventListener('click', () => {
+  for (const button of choices) {
+    const active = button === choice;
+    button.setAttribute('aria-pressed', String(active));
+    document.getElementById(button.dataset.case).hidden = !active;
+  }
+});
+</script>
+<article><a href="diagrams/architecture.html"><div class="num">02　/　系统架构</div><h2>四个客户端如何协作？<span>↗</span></h2><p>查看共享工作台、本机服务与手机离线副本的关系。</p><img src="images/architecture-dark.png" alt="多端和后台服务架构"></a></article>
+<article><a href="diagrams/sync.html"><div class="num">03　/　同步时序</div><h2>断网时记下的任务去了哪里？<span>↗</span></h2><p>跟随一条任务，从本机暂存到电脑回执和增量拉取。</p><img src="images/sync-dark.png" alt="手机同步时序"></a></article>
+<article class="tall"><a href="diagrams/actions.html"><div class="num">04　/　手机任务</div><h2>如何一次调整多项安排？<span>↗</span></h2><p>逐项核对日期，理解冲突时为什么要暂停写入。</p><img src="images/actions-dark.png" alt="手机操作确认流程"></a></article>
+<article class="tall"><a href="mobile.html"><div class="num">互动演示　/　手机 App</div><h2>试试今天的工作台<span>↗</span></h2><p>使用示例数据切换主题、新建待办，刷新即可重置。</p><img src="images/cover.png" alt="PlanPilot 手机演示"></a></article>
+</section></main>
+<footer><span>PlanPilot　·　交互图由 Archify 生成</span><a href="https://github.com/xyra17/planpilot/blob/main/docs/AGENT.md">阅读 Agent 技术说明 →</a></footer>
+</body></html>

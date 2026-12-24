@@ -1,0 +1,489 @@
+.askPilo {
+  margin: 18px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-inline: 16px;
+  font-size: 14px;
+  color: var(--accent);
+}
+.askPilo svg {
+  width: 17px;
+}
+.pilotSheet [hidden] {
+  display: none !important;
+}
+.pilotSheet section {
+  --side: clamp(16px, 5vw, 24px);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  max-height: min(
+    90dvh,
+    calc(var(--visible-height, 100dvh) - var(--safe-top) - 10px)
+  );
+  background:
+    radial-gradient(ellipse 75% 230px at 96% 5%, #cf90b81a, transparent),
+    radial-gradient(ellipse 85% 260px at 8% 0%, #bca0e21c, transparent 92%),
+    linear-gradient(165deg, var(--fog), var(--paper) 68%);
+  border-top: 1px solid var(--rim-top, var(--edge));
+  box-shadow:
+    inset 0 1px #fff2,
+    0 -18px 70px #100b2524;
+  border-radius: 30px 30px 0 0;
+  overflow: hidden;
+}
+.pilotSheet section:before {
+  margin: 10px auto 2px;
+  flex: none;
+}
+.pilotHead,
+.pilotHead button,
+.pilotDock button,
+.pilotTools,
+.pilotComposer,
+.pilotContext,
+.pilotStarters button,
+.pilotReply button,
+#modelChoices [data-route],
+#quick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pilotHead {
+  padding: 6px 8px 12px var(--side);
+  gap: 0;
+  flex: none;
+}
+.pilotHead h2 {
+  font-size: 22px;
+  letter-spacing: -0.5px;
+  margin: 0 auto 0 0;
+  white-space: nowrap;
+  font-weight: 620;
+}
+.pilotHead button {
+  justify-content: center;
+  min-width: 44px;
+  margin: 0;
+  color: var(--muted);
+}
+.pilotHead svg {
+  width: 20px;
+}
+#pickModel {
+  font-size: 12px;
+  gap: 5px;
+  color: var(--accent);
+  font-weight: 530;
+  white-space: nowrap;
+}
+#pickModel svg {
+  width: 15px;
+}
+#pickModel svg:last-child {
+  width: 13px;
+  transition: transform 0.2s;
+}
+#pickModel[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.pilotScroll {
+  padding: 0 var(--side);
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1 1 auto;
+  scroll-padding: 12px;
+}
+.pilotSheet .piloCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px;
+  align-items: center;
+  padding: 15px 16px 6px;
+  background:
+    radial-gradient(ellipse 55% 115% at 84% 90%, #b798e53d, transparent),
+    linear-gradient(115deg, #b49bdf1c, transparent), var(--glass);
+  border-radius: var(--panel-radius, 21px);
+  border: 1px solid var(--rim, var(--line));
+  box-shadow: inset 0 1px 0 var(--rim-top, var(--edge));
+  gap: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pilotSheet .piloCard:before {
+  content: '';
+  position: absolute;
+  width: 148px;
+  height: 148px;
+  right: -12px;
+  top: 5px;
+  border-radius: 50%;
+  border: 1px solid #c8a6ef45;
+  box-shadow:
+    0 0 0 17px #ad91db0c,
+    0 0 0 36px #ad91db0c;
+  z-index: -1;
+}
+.pilotSheet .piloCard img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  position: absolute;
+  right: 13px;
+  top: 0;
+  filter: drop-shadow(0 7px 9px #21153d24);
+}
+.pilotSheet .piloCard small {
+  display: block;
+  margin: 0 0 3px;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pilotSheet .piloCard strong {
+  font-size: 17px;
+  font-weight: 570;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.pilotSheet #quick {
+  grid-column: 1/-1;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  justify-content: space-between;
+  font-size: 13px;
+}
+#quick span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#quick svg {
+  width: 16px;
+  color: var(--muted);
+  margin-left: auto;
+}
+#backFromStarters,
+#showStarters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+#backFromStarters svg,
+#showStarters svg {
+  width: 18px;
+}
+#showStarters {
+  justify-content: center;
+  width: 44px;
+  margin-right: auto;
+  flex: none;
+}
+#showStarters:before {
+  content: '';
+  height: 15px;
+  border-left: 1px solid var(--input-edge);
+}
+.pilotStarters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+  margin: 0 0 calc(14px + var(--safe-bottom));
+}
+.pilotStarters button {
+  min-height: 55px;
+  font-size: 15px;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+}
+.pilotStarters svg {
+  width: 19px;
+  color: var(--suggestion);
+}
+.pilotStarters button:nth-child(even) svg {
+  color: var(--spark);
+}
+.pilotReply svg {
+  width: 17px;
+  color: var(--accent);
+}
+.pilotDock {
+  padding: 0 var(--side) calc(13px + var(--safe-bottom));
+  flex: none;
+}
+.pilotSheet {
+  background: #100e2075;
+  -webkit-backdrop-filter: blur(13px);
+  backdrop-filter: blur(13px);
+  --input-surface: linear-gradient(125deg, #dcd3eb8a, #e7d9e587);
+  --input-edge: #8d72a34f;
+  --input-glint: #fff8;
+  --input-accent: #654583;
+  --send-fill: linear-gradient(145deg, #805e9b, #624975);
+  --send-ink: #f8f2fc;
+  --suggestion: #6a5d90;
+  --spark: #854972;
+}
+html:is([data-style='mist'], [data-style='ink']) .pilotSheet {
+  --input-surface: linear-gradient(118deg, #c8b6ef33, #dcc6f11a 64%, #eaaed32b);
+  --input-edge: #dac3f259;
+  --input-glint: #f6e8ff26;
+  --input-accent: #f1d6f3;
+  --send-fill: linear-gradient(145deg, #d6c4ee, #d9b8d8);
+  --send-ink: #3a2a49;
+  --suggestion: #cdc2ea;
+  --spark: #e8bbd9;
+}
+.pilotComposer {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 15px 10px 9px 16px;
+  border: 1px solid var(--input-edge);
+  border-radius: 23px;
+  background: var(--input-surface);
+  box-shadow:
+    inset 0 1px 1px var(--input-glint),
+    0 7px 20px #170d2817;
+  color: var(--ink);
+}
+.pilotComposer:focus-within {
+  border-color: var(--suggestion);
+  box-shadow:
+    inset 0 1px 1px var(--input-glint),
+    0 0 0 3px #ac8acb1f;
+}
+.pilotComposer #question {
+  margin: 0;
+  min-height: 48px;
+  max-height: 112px;
+  padding: 0 5px 0 0;
+  font: inherit;
+  font-size: 17px;
+  line-height: 24px;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  caret-color: var(--input-accent);
+  -webkit-text-fill-color: currentColor;
+}
+.pilotComposer #question::placeholder {
+  color: var(--muted);
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+}
+.pilotContext {
+  justify-content: space-between;
+  font-size: 13px;
+}
+.pilotContext #seePage {
+  gap: 6px;
+  color: var(--muted);
+  text-align: left;
+}
+.pilotContext #seePage.included {
+  color: var(--input-accent);
+  font-weight: 600;
+}
+#seePage svg {
+  width: 16px;
+}
+.pilotComposer #ask {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--send-ink);
+  background: var(--send-fill);
+  box-shadow: 0 3px 8px #46348a36;
+}
+.pilotSheet button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.pilotSheet #ask:disabled {
+  opacity: 0.7;
+}
+.pilotFoot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 7px;
+  color: var(--muted);
+}
+#pilotPrivacy {
+  font-size: 12px;
+  line-height: 1.5;
+}
+#setupRoute,
+#backToChat {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--accent);
+}
+#pageDetails,
+#modelChoices {
+  padding-bottom: calc(18px + var(--safe-bottom));
+}
+#pageDetails #attachPage {
+  width: 100%;
+}
+#pageDetails .pilotSnapshot {
+  margin: 16px 0;
+}
+#modelChoices [data-route] + [data-route],
+.pilotTools {
+  border-top: 1px solid var(--line);
+}
+.pilotTools {
+  margin-top: 8px;
+  padding-top: 7px;
+}
+.pilotSheet #modelChoices [data-route][aria-pressed='true'] {
+  color: var(--accent);
+}
+.pilotSheet #modelChoices [data-route][aria-pressed='true'] svg:last-child {
+  opacity: 1;
+}
+html[data-style='mist'] .pilotQuestion {
+  background: linear-gradient(110deg, #504568, #584362);
+}
+
+#modelChoices [data-route] {
+  text-align: left;
+  width: 100%;
+  gap: 13px;
+  padding: 16px 0;
+  font-size: 15px;
+}
+#modelChoices small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+#modelChoices [data-route] svg {
+  width: 19px;
+  color: var(--accent);
+}
+#modelChoices [data-route] svg:last-child {
+  margin-left: auto;
+  opacity: 0;
+}
+#modelChoices [aria-pressed='true'] svg:last-child {
+  opacity: 1;
+}
+.pilotTools {
+  justify-content: space-between;
+  color: var(--accent);
+  font-size: 14px;
+}
+.pilotQuestion {
+  margin: 4px 0 18px auto;
+  background: var(--tint);
+  border-radius: 18px 18px 4px 18px;
+  width: fit-content;
+  max-width: 86%;
+  padding: 10px 14px;
+  white-space: pre-wrap;
+  font-size: 15px;
+}
+.pilotReply strong {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 620;
+}
+.pilotReply p,
+.pilotSnapshot {
+  margin-top: 6px;
+  white-space: pre-wrap;
+  line-height: 1.72;
+  font-size: 15px;
+  word-break: break-word;
+}
+.pilotReply button {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 1px 0 13px;
+}
+#requestState:not(:empty) {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 10px 0;
+  line-height: 1.6;
+}
+@media (max-width: 365px) {
+  .pilotHead h2 {
+    font-size: 17px;
+  }
+  .pilotHead #pickModel svg:first-child {
+    display: none;
+  }
+  .pilotHead {
+    padding-right: 3px;
+  }
+  .pilotContext {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .pilotSheet .piloCard strong {
+    font-size: 15px;
+  }
+  #question::placeholder {
+    font-size: 13px;
+  }
+}
+.pilotSheet.keyboardUp .pilotDock {
+  padding-bottom: 6px;
+}
+.pilotSheet.keyboardUp .pilotComposer #question {
+  max-height: 72px;
+}
+@media (max-height: 540px) {
+  .pilotSheet section {
+    max-height: min(
+      calc(100dvh - 8px),
+      calc(var(--visible-height, 100dvh) - 8px)
+    );
+  }
+  .pilotSheet section:before {
+    display: none;
+  }
+  .pilotDock {
+    padding-bottom: 6px;
+  }
+  .pilotHead {
+    padding-block: 4px;
+  }
+  .pilotComposer #question {
+    max-height: 68px;
+  }
+}
+@media (max-height: 340px) {
+  .pilotComposer {
+    padding-block: 4px;
+    flex-direction: row;
+    align-items: center;
+  }
+  .pilotFoot {
+    padding-top: 3px;
+  }
+  #seePage {
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+    justify-content: center;
+  }
+}

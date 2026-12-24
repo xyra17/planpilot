@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "Ed25519",
+  "keyId": "planpilot-model-catalog-2026-09",
+  "catalogSha256": "301bc7452911bf6c6cc242f0797594fd83176bacc5d4562fbfae513d4c028043",
+  "signature": "PrmToQb05Aglg4/4L8CvO97mJFgCQe6VIa4xShglnvnrZyUpT4+4ywZn2WJWKkIZlFplGPjrD3la5FgzfTPUBQ=="
+}

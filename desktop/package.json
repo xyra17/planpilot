@@ -1,0 +1,70 @@
+{
+  "name": "planpilot-desktop",
+  "version": "0.1.0-beta.9",
+  "private": true,
+  "description": "PlanPilot desktop client for personal workspaces and private local workflows",
+  "author": "PlanPilot",
+  "main": "src/main.cjs",
+  "license": "UNLICENSED",
+  "scripts": {
+    "migrate:development": "node scripts/migrate-development-data.cjs",
+    "start": "electron .",
+    "dev": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "pack:local": "bash scripts/standalone/build.sh",
+    "pack:mac": "electron-builder --mac dir",
+    "dist:mac": "electron-builder --mac dmg zip",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "43.4.1",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "com.planpilot.desktop",
+    "productName": "PlanPilot",
+    "artifactName": "PlanPilot-${version}-${os}-${arch}.${ext}",
+    "asar": true,
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "protocols": [
+      {
+        "name": "PlanPilot",
+        "schemes": [
+          "planpilot"
+        ]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "按下开始录音后，PlanPilot 使用麦克风录制工作记录并在本机转写。"
+      },
+      "icon": "assets/icon.icns",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "dmg": {
+      "title": "PlanPilot ${version}",
+      "sign": false
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

@@ -1,0 +1,5 @@
+*.bat text eol=crlf
+*.sh text eol=lf
+**/gradlew text eol=lf
+docs/diagrams/*.html linguist-generated=true
+docs/mobile.html linguist-generated=true

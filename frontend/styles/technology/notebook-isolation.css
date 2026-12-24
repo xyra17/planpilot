@@ -1,0 +1,1086 @@
+/* Notebook theme isolation.
+ *
+ * Domain workspaces intentionally own independent light/dark palettes. This
+ * final notebook-only layer maps those palettes back to the selected paper and
+ * ink tokens so a native violet surface cannot leak into the journal theme.
+ */
+
+html[data-theme="notebook"] .app-shell {
+  --notebook-ink: var(--text);
+  --notebook-muted-ink: var(--muted);
+  --notebook-paper-main: var(--surface);
+  --notebook-paper-soft: var(--surface-soft);
+  --notebook-paper-tint: color-mix(in srgb, var(--notebook-ink-accent-soft) 38%, var(--surface));
+  --notebook-paper-cool: color-mix(in srgb, var(--blue-soft) 42%, var(--surface));
+  --notebook-rule-strong: color-mix(in srgb, var(--text) 28%, var(--line));
+  --notebook-ink-accent: var(--purple);
+  --notebook-ink-accent-soft: var(--purple-soft);
+  --notebook-paper-shadow:
+    1px 2px 0 color-mix(in srgb, var(--text) 9%, transparent),
+    0 14px 34px color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+/* Paper palettes own their interaction ink. Keep this inside notebook so the
+ * native and dark accent systems retain their independent semantics. */
+html[data-theme="notebook"] .app-shell .settings-page-redesign .color-options button {
+  color: var(--muted);
+  background: var(--surface-soft);
+  border-color: var(--notebook-rule-strong);
+}
+
+html[data-theme="notebook"] .app-shell .settings-page-redesign .color-options button:is(:hover, :focus-visible) {
+  color: var(--text);
+  background: color-mix(in srgb, var(--notebook-ink-accent-soft) 58%, var(--surface));
+  border-color: color-mix(in srgb, var(--notebook-ink-accent) 62%, var(--line));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--notebook-ink-accent) 12%, transparent);
+}
+
+html[data-theme="notebook"] .app-shell .settings-page-redesign .color-options button.is-selected {
+  color: var(--text);
+  background: color-mix(in srgb, var(--notebook-ink-accent-soft) 78%, var(--surface));
+  border: 1.5px solid var(--notebook-ink-accent);
+  box-shadow:
+    inset 3px 0 0 var(--notebook-ink-accent),
+    1px 2px 0 color-mix(in srgb, var(--notebook-ink-accent) 13%, transparent);
+}
+
+html[data-theme="notebook"] .app-shell .settings-page-redesign .color-options button.is-selected > svg {
+  color: var(--notebook-ink-accent);
+}
+
+/* Shared overlays and menus are not always descendants of their workspace. */
+html[data-theme="notebook"] :is(.dialog-backdrop, .knowledge-demo-intro-backdrop, .knowledge-auth-gate-backdrop) {
+  background: color-mix(in srgb, var(--text) 31%, transparent);
+  backdrop-filter: sepia(.08) blur(3px);
+  -webkit-backdrop-filter: sepia(.08) blur(3px);
+}
+
+html[data-theme="notebook"] :is(.app-dialog, [role="dialog"]):not(.availability-time-picker) {
+  color: var(--notebook-ink, var(--text));
+}
+
+html[data-theme="notebook"] .app-shell :is(
+  .app-dialog,
+  .dropdown-menu,
+  .select-menu,
+  .command-menu,
+  .quick-task-select-menu
+) {
+  color: var(--notebook-ink);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 30px, color-mix(in srgb, var(--blue) 9%, transparent) 31px),
+    var(--notebook-paper-main);
+  border-color: var(--notebook-rule-strong);
+  box-shadow: var(--notebook-paper-shadow);
+}
+
+/* Account editor is portalled to the document root and has a native-only skin. */
+html[data-theme="notebook"] .avatar-crop-overlay {
+  background: color-mix(in srgb, var(--text) 31%, transparent);
+  backdrop-filter: sepia(.08) blur(3px);
+  -webkit-backdrop-filter: sepia(.08) blur(3px);
+}
+
+html[data-theme="notebook"] .avatar-crop-dialog {
+  color: var(--text);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 30px, color-mix(in srgb, var(--blue) 9%, transparent) 31px),
+    var(--surface);
+  border: 1.5px solid color-mix(in srgb, var(--line) 54%, var(--text));
+  border-radius: 8px 14px 9px 12px;
+  box-shadow: var(--notebook-paper-shadow);
+}
+
+html[data-theme="notebook"] .avatar-crop-dialog :is(
+  .avatar-crop-header p,
+  .avatar-crop-tip,
+  .avatar-crop-zoom,
+  .avatar-crop-zoom > label > span
+) {
+  color: var(--muted);
+}
+
+html[data-theme="notebook"] .avatar-crop-dialog :is(
+  .avatar-crop-header > button,
+  .avatar-crop-zoom output
+) {
+  color: var(--purple);
+}
+
+html[data-theme="notebook"] .avatar-crop-dialog .avatar-crop-zoom input {
+  accent-color: var(--purple);
+}
+
+html[data-theme="notebook"] .avatar-crop-dialog .avatar-crop-actions {
+  border-top-color: color-mix(in srgb, var(--line) 58%, var(--text));
+}
+
+html[data-theme="notebook"] .avatar-crop-dialog .avatar-crop-actions > button {
+  color: var(--text);
+  background: var(--surface-soft);
+  border-color: color-mix(in srgb, var(--line) 58%, var(--text));
+  border-radius: 7px 11px 8px 10px;
+}
+
+html[data-theme="notebook"] .avatar-crop-dialog .avatar-crop-actions > button.is-primary {
+  color: var(--surface);
+  background: color-mix(in srgb, var(--text) 88%, var(--purple));
+  border-color: var(--text);
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--text) 15%, transparent);
+}
+
+/* Knowledge owns a separate palette, including the guest experience dialog. */
+html[data-theme="notebook"] .app-shell:has(.knowledge-reference-page),
+html[data-theme="notebook"] .knowledge-reference-page {
+  --knowledge-accent: var(--purple);
+  --knowledge-accent-strong: color-mix(in srgb, var(--purple) 82%, var(--text));
+  --knowledge-accent-soft: color-mix(in srgb, var(--purple-soft) 72%, var(--surface));
+  --knowledge-canvas: var(--bg);
+  --knowledge-panel: var(--surface);
+  --knowledge-panel-soft: var(--surface-soft);
+  --knowledge-line: color-mix(in srgb, var(--line) 82%, var(--text));
+  --knowledge-line-strong: color-mix(in srgb, var(--line) 58%, var(--text));
+  --knowledge-text: var(--text);
+  --knowledge-muted: var(--muted);
+  --knowledge-faint: color-mix(in srgb, var(--muted) 76%, var(--surface));
+}
+
+html[data-theme="notebook"] .app-shell:has(.knowledge-reference-page) .app-main {
+  background:
+    linear-gradient(90deg, transparent 68px, var(--notebook-margin) 69px, transparent 70px),
+    repeating-linear-gradient(0deg, transparent 0 31px, var(--notebook-rule) 32px),
+    var(--bg);
+}
+
+html[data-theme="notebook"] .knowledge-reference-page :is(
+  .knowledge-global-query,
+  .knowledge-reference-switcher,
+  .knowledge-library-rail,
+  .knowledge-resource-panel,
+  .knowledge-resource-table,
+  .knowledge-insights-rail > section,
+  .knowledge-ai-card
+) {
+  color: var(--knowledge-text);
+  background-color: var(--knowledge-panel);
+  border-color: var(--knowledge-line-strong);
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--knowledge-text) 8%, transparent);
+}
+
+html[data-theme="notebook"] .knowledge-reference-page :is(
+  .knowledge-library-rail,
+  .knowledge-resource-panel,
+  .knowledge-resource-table
+) {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 30px,
+    color-mix(in srgb, var(--blue) 8%, transparent) 31px
+  );
+}
+
+html[data-theme="notebook"] .knowledge-reference-page :is(
+  .knowledge-primary-action,
+  .knowledge-import-primary,
+  .knowledge-guest-gate-login
+) {
+  color: var(--surface);
+  background:
+    repeating-linear-gradient(-10deg, color-mix(in srgb, white 7%, transparent) 0 5px, transparent 5px 9px),
+    color-mix(in srgb, var(--text) 88%, var(--purple));
+  border-color: var(--text);
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--text) 18%, transparent);
+}
+
+html[data-theme="notebook"] .knowledge-reference-page :is(
+  .knowledge-quiet-action,
+  .knowledge-guest-gate-register,
+  .knowledge-guest-gate-dismiss
+) {
+  color: var(--knowledge-text);
+  background: var(--knowledge-panel-soft);
+  border-color: var(--knowledge-line-strong);
+  box-shadow: none;
+}
+
+html[data-theme="notebook"] .knowledge-reference-page :is(
+  .knowledge-reference-tabs button.is-active,
+  .knowledge-library-filter.is-active,
+  .knowledge-goal-item.is-active
+) {
+  color: var(--knowledge-text);
+  background: var(--knowledge-accent-soft);
+  border-color: color-mix(in srgb, var(--knowledge-accent) 36%, var(--knowledge-line));
+}
+
+html[data-theme="notebook"] .knowledge-reference-page :is(.knowledge-demo-intro, .knowledge-auth-gate) {
+  background:
+    linear-gradient(90deg, transparent 45px, var(--notebook-margin) 46px, transparent 47px),
+    repeating-linear-gradient(0deg, transparent 0 30px, var(--notebook-rule) 31px),
+    var(--knowledge-panel);
+  border: 1.5px solid var(--knowledge-line-strong);
+  border-radius: 8px 14px 9px 12px;
+  box-shadow: var(--notebook-paper-shadow);
+}
+
+html[data-theme="notebook"] .knowledge-reference-page :is(.knowledge-demo-intro, .knowledge-auth-gate)::before {
+  position: absolute;
+  top: -12px;
+  left: 42%;
+  width: 92px;
+  height: 24px;
+  content: "";
+  background: color-mix(in srgb, var(--notebook-ink-accent-soft) 74%, var(--surface));
+  box-shadow: 1px 2px 3px color-mix(in srgb, var(--text) 10%, transparent);
+  clip-path: polygon(3% 4%, 98% 0, 95% 94%, 0 100%);
+  opacity: .76;
+}
+
+html[data-theme="notebook"] .knowledge-reference-page :is(.knowledge-demo-intro-close, .knowledge-auth-gate-close) {
+  color: var(--knowledge-muted);
+  background: var(--knowledge-panel-soft);
+  border-color: var(--knowledge-line-strong);
+  border-radius: 8px 11px 7px 10px;
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--knowledge-text) 7%, transparent);
+}
+
+html[data-theme="notebook"] .knowledge-reference-page :is(.knowledge-demo-intro-icon, .knowledge-auth-gate-icon) {
+  color: var(--knowledge-accent);
+  background: var(--knowledge-accent-soft);
+  border-color: color-mix(in srgb, var(--knowledge-accent) 34%, var(--knowledge-line));
+  border-radius: 6px 10px 7px 9px;
+  box-shadow: none;
+}
+
+html[data-theme="notebook"] .knowledge-reference-page .knowledge-guest-gate-message {
+  color: var(--knowledge-muted);
+  background: color-mix(in srgb, var(--notebook-ink-accent-soft) 34%, var(--knowledge-panel));
+  border-color: var(--knowledge-line-strong);
+  border-radius: 6px 11px 7px 10px;
+}
+
+/* The full Pilo workspace has its own native light palette. */
+html[data-theme="notebook"] .app-shell .companion-workspace {
+  --comp-night: var(--bg);
+  --comp-night-raised: var(--surface);
+  --comp-night-soft: var(--surface-soft);
+  --comp-violet: var(--purple);
+  --comp-violet-bright: color-mix(in srgb, var(--purple) 78%, var(--text));
+  --comp-cyan: var(--blue);
+  --comp-mint: var(--mint);
+  --comp-ink: var(--text);
+  --comp-muted: var(--muted);
+  --comp-subtle: color-mix(in srgb, var(--muted) 76%, var(--surface));
+  --comp-canvas: var(--surface);
+  --comp-panel: var(--surface);
+  --comp-panel-soft: var(--surface-soft);
+  --comp-line: color-mix(in srgb, var(--line) 82%, var(--text));
+  --comp-line-strong: color-mix(in srgb, var(--line) 58%, var(--text));
+  --comp-shadow: var(--notebook-paper-shadow);
+  color: var(--comp-ink);
+  background:
+    linear-gradient(90deg, transparent 68px, var(--notebook-margin) 69px, transparent 70px),
+    repeating-linear-gradient(0deg, transparent 0 31px, var(--notebook-rule) 32px),
+    var(--bg);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace::before {
+  background-image: radial-gradient(color-mix(in srgb, var(--text) 13%, transparent) .7px, transparent .8px);
+  background-size: 18px 18px;
+  opacity: .18;
+  mask-image: none;
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace :is(
+  .companion-commandbar,
+  .companion-scopebar,
+  .companion-chat-panel,
+  .companion-input-dock,
+  .companion-composer
+) {
+  color: var(--comp-ink);
+  background-color: var(--comp-panel);
+  border-color: var(--comp-line-strong);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-commandbar {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 30px, color-mix(in srgb, var(--blue) 8%, transparent) 31px),
+    var(--comp-panel);
+  border-bottom: 2px solid var(--notebook-pencil);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace :is(
+  .companion-brand-presence,
+  .companion-brand > div > p,
+  .companion-day-separator,
+  .companion-intro-copy > header > small,
+  .companion-input-note,
+  .companion-composer-side > span
+) {
+  color: var(--comp-muted);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace :is(
+  .companion-brand > div > strong,
+  .companion-intro-copy > header > span,
+  .companion-opening-summary > h1,
+  .companion-markdown
+) {
+  color: var(--comp-ink);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace :is(
+  .companion-goal-trigger .companion-goal-icon,
+  .companion-goal-trigger .companion-goal-copy > strong,
+  .companion-goal-trigger .companion-goal-chevron,
+  .companion-settings-link > svg,
+  .companion-icon-button > svg,
+  .companion-opening-card-header > span,
+  .companion-message-header > strong,
+  .companion-entry-context__source,
+  .companion-opening-card-actions > button,
+  .companion-message > div > footer button
+) {
+  color: var(--comp-violet);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace :is(
+  .companion-goal-trigger,
+  .companion-settings-link,
+  .companion-icon-button,
+  .companion-prompt-chips > button,
+  .companion-more-capabilities > button,
+  .companion-evidence-button
+) {
+  color: var(--comp-ink);
+  background: var(--comp-panel-soft);
+  border-color: var(--comp-line-strong);
+  border-radius: 7px 11px 8px 10px;
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--comp-ink) 7%, transparent);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-lamp-pull {
+  color: var(--comp-violet);
+  /* The pull cord is a single control; do not render a second tile behind it. */
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-lamp-pull__shade,
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-lamp-pull.is-light .companion-lamp-pull__shade {
+  background: color-mix(in srgb, var(--notebook-ink-accent-soft) 58%, var(--surface));
+  border-color: color-mix(in srgb, var(--notebook-ink-accent) 34%, var(--comp-line));
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--notebook-ink-accent) 12%, transparent);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-lamp-pull__cord,
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-lamp-pull__cord > i {
+  background-color: color-mix(in srgb, var(--text) 48%, var(--line));
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace :is(
+  .companion-insight-card.is-opening-card,
+  .companion-entry-context,
+  .companion-message > div,
+  .companion-proposal
+) {
+  color: var(--comp-ink);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 30px, color-mix(in srgb, var(--blue) 8%, transparent) 31px),
+    var(--comp-panel);
+  border-color: var(--comp-line-strong);
+  border-radius: 7px 13px 8px 11px;
+  box-shadow: var(--notebook-paper-shadow);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-message.is-user > div {
+  background: var(--notebook-paper-cool);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-prompt-chips > button[data-prompt-kind="discuss"] > svg {
+  color: var(--comp-violet);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-prompt-chips > button[data-prompt-kind="rhythm"] > svg {
+  color: var(--comp-cyan);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-prompt-chips > button[data-prompt-kind="review"] > svg {
+  color: var(--comp-mint);
+}
+
+/* Notebook prompt suggestions sit directly on the ruled page. The native
+ * input dock surface was leaking through as a pale rectangular block. */
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-input-dock {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace :is(
+  .companion-insight-card > footer > button.is-primary,
+  .companion-proposal > footer button.is-primary,
+  .companion-opening-card-actions > button
+) {
+  color: var(--comp-violet);
+  background: color-mix(in srgb, var(--purple-soft) 66%, var(--surface));
+  border-color: color-mix(in srgb, var(--purple) 34%, var(--comp-line));
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--comp-ink) 7%, transparent);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-day-separator > span {
+  background: var(--bg);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-composer textarea {
+  color: var(--comp-ink);
+  background: transparent;
+}
+
+/* The roaming companion is global and otherwise always uses its dark native skin. */
+html[data-theme="notebook"] .pilo-companion :is(.pilo-companion__hint, .pilo-companion__panel) {
+  color: var(--text);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 29px, color-mix(in srgb, var(--blue) 9%, transparent) 30px),
+    var(--surface);
+  border: 1.5px solid color-mix(in srgb, var(--line) 54%, var(--text));
+  border-radius: 7px 13px 8px 11px;
+  box-shadow: var(--notebook-paper-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  scrollbar-color: color-mix(in srgb, var(--purple) 42%, transparent) transparent;
+}
+
+html[data-theme="notebook"] .pilo-companion .pilo-companion__hint-main {
+  color: var(--text);
+}
+
+html[data-theme="notebook"] .pilo-companion :is(
+  .pilo-companion__hint-source,
+  .pilo-companion__hint-main > strong,
+  .pilo-companion__panel > header > span,
+  .pilo-companion__reason-toggle
+) {
+  color: var(--purple);
+}
+
+html[data-theme="notebook"] .pilo-companion :is(
+  .pilo-companion__panel h2,
+  .pilo-companion__panel-reason > p,
+  .pilo-companion__panel > div > a
+) {
+  color: var(--text);
+}
+
+html[data-theme="notebook"] .pilo-companion :is(
+  .pilo-companion__panel > p,
+  .pilo-companion__panel-reason > small,
+  .pilo-companion__tip
+) {
+  color: var(--muted);
+}
+
+html[data-theme="notebook"] .pilo-companion :is(
+  .pilo-companion__hint-dismiss,
+  .pilo-companion__panel > header button,
+  .pilo-companion__panel > div > a
+) {
+  background: var(--surface-soft);
+  border-color: color-mix(in srgb, var(--line) 60%, var(--text));
+  box-shadow: none;
+}
+
+html[data-theme="notebook"] .pilo-companion .pilo-companion__hint-dismiss::before {
+  background: color-mix(in srgb, var(--purple-soft) 72%, var(--surface));
+  border-color: color-mix(in srgb, var(--purple) 34%, var(--line));
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+html[data-theme="notebook"] .pilo-companion .pilo-companion__online {
+  border-color: var(--surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint) 18%, transparent);
+}
+
+@media (max-width: 760px) {
+  html[data-theme="notebook"] .knowledge-reference-page :is(.knowledge-demo-intro, .knowledge-auth-gate) {
+    background:
+      repeating-linear-gradient(0deg, transparent 0 30px, var(--notebook-rule) 31px),
+      var(--knowledge-panel);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="notebook"] .knowledge-reference-page :is(.knowledge-primary-action, .knowledge-guest-gate-login),
+  html[data-theme="notebook"] .pilo-companion :is(.pilo-companion__hint, .pilo-companion__panel) {
+    transition: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Notebook completion pass: keep native domain selectors inside the paper    */
+/* system. These rules intentionally stay theme-scoped so base/dark remain   */
+/* untouched.                                                                 */
+
+html[data-theme="notebook"] .app-shell :is(.task-priority-label, .week-focus-task-priority, .task-priority-option-copy strong) {
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Bradley Hand", "Comic Sans MS", "PingFang SC", cursive;
+  font-weight: 750;
+  letter-spacing: .02em;
+}
+html[data-theme="notebook"] .app-shell .task-priority-trigger {
+  color: color-mix(in srgb, var(--notebook-ink-accent) 82%, var(--text));
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--notebook-ink-accent) 48%, var(--line));
+  border-radius: 0;
+}
+
+html[data-theme="notebook"] .app-shell .task-priority-label,
+html[data-theme="notebook"] .app-shell .week-focus-task-priority.is-medium {
+  color: color-mix(in srgb, var(--notebook-ink-accent) 80%, var(--text));
+}
+
+html[data-theme="notebook"] .app-shell .week-focus-task-priority.is-high { color: color-mix(in srgb, #a34a3d 78%, var(--text)); }
+html[data-theme="notebook"] .app-shell .week-focus-task-priority.is-low { color: var(--muted); }
+
+/* Dashboard / week plan: paper panels, restrained bars, and stable entry copy. */
+html[data-theme="notebook"] .app-shell .dashboard-page :is(.today-panel, .rhythm-panel, .coach-strip-goal-advice),
+html[data-theme="notebook"] .app-shell .week-plan-board-redesign :is(.week-load-card, .week-risk-card, .week-agenda) {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 29px, color-mix(in srgb, var(--blue) 7%, transparent) 30px),
+    var(--surface);
+  border: 1.5px solid var(--notebook-rule-strong);
+  border-radius: 7px 13px 8px 11px;
+  box-shadow: var(--notebook-paper-shadow);
+}
+
+html[data-theme="notebook"] .app-shell .dashboard-page .coach-strip-goal-advice {
+  display: grid;
+  min-height: 92px;
+  margin-top: 12px;
+  padding: 16px 20px;
+  color: var(--text);
+  background-color: var(--surface);
+}
+html[data-theme="notebook"][data-theme][data-theme] .app-shell .today-workspace-primary > .theme-lead-notebook {
+  margin-top: 4px;
+}
+html[data-theme="notebook"][data-theme][data-theme] .app-shell .dashboard-page > .coach-strip-goal-advice {
+  color: var(--text) !important;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 29px, color-mix(in srgb, var(--blue) 7%, transparent) 30px),
+    var(--surface) !important;
+  border: 1.5px solid var(--notebook-rule-strong) !important;
+  outline: 1px dashed color-mix(in srgb, var(--notebook-ink-accent) 32%, transparent);
+  outline-offset: -6px;
+  border-radius: 7px 13px 8px 11px;
+  box-shadow: var(--notebook-paper-shadow) !important;
+  clip-path: none;
+}
+
+html[data-theme="notebook"] .app-shell .coach-strip-goal-advice .coach-avatar {
+  color: var(--surface);
+  background: var(--text);
+  border: 0;
+  border-radius: 7px 10px 8px 9px;
+}
+html[data-theme="notebook"] .app-shell .coach-strip-goal-advice :is(small, strong, p) { color: var(--text); }
+html[data-theme="notebook"] .app-shell .coach-strip-goal-advice small { color: color-mix(in srgb, var(--notebook-ink-accent) 82%, var(--text)); font-weight: 750; }
+html[data-theme="notebook"] .app-shell .coach-strip-goal-advice p { color: var(--muted); }
+html[data-theme="notebook"] .app-shell .coach-strip-goal-advice a { color: color-mix(in srgb, var(--notebook-ink-accent) 84%, var(--text)); }
+
+html[data-theme="notebook"] .app-shell .rhythm-week-entry {
+  display: inline-flex;
+  width: auto;
+  min-width: 84px;
+  max-width: 112px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-inline: 10px;
+  white-space: nowrap;
+  word-break: keep-all;
+  color: var(--text);
+  background: var(--surface-soft);
+  border: 1px solid var(--notebook-rule-strong);
+  border-radius: 7px 10px 8px 9px;
+}
+html[data-theme="notebook"] .app-shell .rhythm-week-entry > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html[data-theme="notebook"] .app-shell .rhythm-week-entry > svg { flex: 0 0 auto; color: var(--notebook-ink-accent); }
+
+html[data-theme="notebook"] .app-shell .week-plan-board-redesign :is(.week-load-card, .week-risk-card, .week-agenda) {
+  color: var(--text);
+}
+html[data-theme="notebook"] .app-shell .week-plan-board-redesign .week-load-track {
+  background: color-mix(in srgb, var(--line) 62%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--text) 22%, var(--line));
+  border-radius: 5px 8px 6px 7px;
+}
+html[data-theme="notebook"] .app-shell .week-plan-board-redesign .week-load-plan-fill { background: color-mix(in srgb, var(--notebook-ink-accent) 78%, var(--text)); }
+html[data-theme="notebook"] .app-shell .week-plan-board-redesign .week-load-complete-fill { background: color-mix(in srgb, var(--mint) 72%, var(--text)); }
+html[data-theme="notebook"] .app-shell .week-plan-board-redesign .week-load-chart > button:is(:hover, :focus-visible, .is-selected) {
+  background: color-mix(in srgb, var(--notebook-ink-accent-soft) 34%, var(--surface));
+  outline: 1px solid color-mix(in srgb, var(--notebook-ink-accent) 44%, var(--line));
+}
+
+/* Goals: replace the modern violet cards with paper sheets and ink accents. */
+html[data-theme="notebook"] .app-shell .tech-goals-page :is(.goals-list-panel, .goal-insight-panel, .goal-actions-panel) {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 29px, color-mix(in srgb, var(--blue) 7%, transparent) 30px),
+    var(--surface);
+  border-color: var(--notebook-rule-strong);
+  border-radius: 7px 13px 8px 11px;
+  box-shadow: var(--notebook-paper-shadow);
+}
+html[data-theme="notebook"] .app-shell .tech-goals-page .filter-tabs {
+  background: var(--surface-soft);
+  border-color: var(--notebook-rule-strong);
+  border-radius: 7px 11px 8px 10px;
+}
+html[data-theme="notebook"] .app-shell .tech-goals-page .filter-tabs button { color: var(--muted); font-family: inherit; }
+html[data-theme="notebook"] .app-shell .tech-goals-page .filter-tabs button.is-active {
+  color: var(--text);
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--notebook-ink-accent) 72%, var(--text));
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--notebook-ink-accent) 42%, transparent);
+}
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-list-row {
+  background: color-mix(in srgb, var(--surface) 92%, var(--surface-soft));
+  border-color: var(--notebook-rule-strong);
+  border-radius: 6px 11px 7px 10px;
+}
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-list-row:hover { background: var(--surface); border-color: color-mix(in srgb, var(--notebook-ink-accent) 46%, var(--line)); }
+html[data-theme="notebook"] .app-shell .tech-goals-page :is(.goal-list-icon, .goal-list-status, .goal-legend span, .goal-milestone-switcher-trigger) { color: var(--text); background: var(--surface-soft); border-color: var(--notebook-rule-strong); }
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-list-icon :is(svg, i) { color: color-mix(in srgb, var(--notebook-ink-accent) 82%, var(--text)); }
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-list-main > i { background: color-mix(in srgb, var(--line) 68%, var(--surface)); }
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-list-main > i span { background: color-mix(in srgb, var(--notebook-ink-accent) 78%, var(--text)); }
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-list-progress strong { color: color-mix(in srgb, var(--notebook-ink-accent) 82%, var(--text)); }
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-insight-panel::before { background: var(--notebook-ink-accent); }
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-donut {
+  background: conic-gradient(
+    from -90deg,
+    color-mix(in srgb, var(--notebook-ink-accent) 78%, var(--text)) 0 var(--goal-progress-value),
+    color-mix(in srgb, var(--line) 64%, var(--surface)) var(--goal-progress-value) 100%
+  );
+  border: 1.5px solid var(--notebook-rule-strong);
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--text) 10%, transparent);
+}
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-donut::before {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 18px, color-mix(in srgb, var(--blue) 7%, transparent) 19px),
+    var(--surface);
+  box-shadow: inset 0 0 0 1px var(--notebook-rule-strong);
+}
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-donut::after { display: none; }
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-donut strong {
+  color: var(--text);
+  font-family: "Iowan Old Style", "Kaiti SC", "STKaiti", "KaiTi", serif;
+  font-weight: 750;
+  text-shadow: none;
+}
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-legend > span {
+  color: var(--text);
+  background: var(--surface-soft);
+  border: 1px solid var(--notebook-rule-strong);
+  border-radius: 5px 9px 6px 8px;
+  box-shadow: none;
+}
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-legend > span:hover {
+  color: var(--text);
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--notebook-ink-accent) 48%, var(--line));
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--text) 8%, transparent);
+  transform: none;
+}
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-legend > span > i {
+  background: color-mix(in srgb, var(--notebook-ink-accent) 74%, var(--text));
+  border-radius: 45% 55% 52% 48%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--notebook-ink-accent-soft) 55%, transparent);
+}
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-legend > span[data-tone="risk"] > i { background: color-mix(in srgb, #a96532 76%, var(--text)); }
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-legend > span[data-tone="done"] > i { background: color-mix(in srgb, var(--mint) 68%, var(--text)); }
+html[data-theme="notebook"] .app-shell .tech-goals-page .goal-legend > span > strong {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--notebook-ink-accent) 42%, var(--line));
+  border-radius: 4px 7px 5px 6px;
+  font-family: "Iowan Old Style", "Kaiti SC", "STKaiti", "KaiTi", serif;
+}
+
+/* Knowledge: all table surfaces use the same paper and only the data name is left aligned. */
+html[data-theme="notebook"] .app-shell .knowledge-reference-page :is(.knowledge-library-rail, .knowledge-resource-panel, .knowledge-resource-table, .knowledge-resource-table-head, .knowledge-resource-table article, .knowledge-global-query, .knowledge-reference-switcher) {
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: var(--notebook-rule-strong);
+}
+html[data-theme="notebook"] .app-shell .knowledge-reference-page :is(.knowledge-library-rail, .knowledge-resource-panel, .knowledge-resource-table) {
+  background-image: repeating-linear-gradient(0deg, transparent 0 29px, color-mix(in srgb, var(--blue) 7%, transparent) 30px);
+}
+html[data-theme="notebook"] .app-shell .knowledge-resource-table-head { background: var(--surface-soft); font-weight: 750; text-align: center; }
+html[data-theme="notebook"] .app-shell .knowledge-resource-table-head > span { color: var(--text); text-align: center; }
+html[data-theme="notebook"] .app-shell .knowledge-resource-table article { background: transparent; text-align: center; }
+html[data-theme="notebook"] .app-shell .knowledge-resource-table article:hover { background: color-mix(in srgb, var(--notebook-ink-accent-soft) 16%, var(--surface)); }
+html[data-theme="notebook"] .app-shell .knowledge-resource-table article > :not(.knowledge-resource-identity) { justify-self: center; text-align: center; }
+html[data-theme="notebook"] .app-shell .knowledge-resource-table :is(.knowledge-resource-identity, .knowledge-resource-identity strong, .knowledge-resource-identity small) { text-align: left; }
+html[data-theme="notebook"] .app-shell .knowledge-resource-identity strong { color: var(--text); }
+html[data-theme="notebook"] .app-shell .knowledge-resource-identity small { color: var(--muted); }
+html[data-theme="notebook"] .app-shell .knowledge-resource-table article em { color: color-mix(in srgb, var(--notebook-ink-accent) 82%, var(--text)); background: var(--surface-soft); border: 1px solid color-mix(in srgb, var(--notebook-ink-accent) 32%, var(--line)); }
+html[data-theme="notebook"] .app-shell .knowledge-resource-table article .knowledge-resource-goals em.is-unlinked { color: var(--muted); background: var(--surface-soft); }
+html[data-theme="notebook"] .app-shell .knowledge-reference-page :is(.knowledge-reference-tabs button.is-active, .knowledge-library-filter.is-active, .knowledge-goal-item.is-active) { color: var(--text); background: var(--surface-soft); border-color: color-mix(in srgb, var(--notebook-ink-accent) 42%, var(--line)); }
+html[data-theme="notebook"] .app-shell .knowledge-reference-page :is(.knowledge-resource-toolbar input, .knowledge-resource-toolbar > button, select) { color: var(--text); background: var(--surface-soft); border-color: var(--notebook-rule-strong); }
+html[data-theme="notebook"] .app-shell .knowledge-reference-page .knowledge-file-glyph { color: color-mix(in srgb, var(--notebook-ink-accent) 82%, var(--text)); background: var(--surface-soft); }
+html[data-theme="notebook"] .app-shell .knowledge-reference-page :is(.knowledge-scope-shortcuts > button.is-active, .knowledge-library-rail button.is-active) {
+  color: var(--text);
+  background: var(--surface-soft);
+  border-color: color-mix(in srgb, var(--notebook-ink-accent) 44%, var(--line));
+  box-shadow: none;
+}
+
+/* Companion page and its drawers: remove the pale/modern inner blocks. */
+html[data-theme="notebook"] .app-shell .companion-workspace :is(.companion-input-dock, .companion-composer, .companion-prompt-chips > button, .companion-more-capabilities > button, .companion-goal-trigger, .companion-settings-link, .companion-icon-button) {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--notebook-rule-strong);
+  border-radius: 6px 10px 7px 9px;
+  box-shadow: none;
+}
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-input-dock { background: transparent; border: 0; }
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-chat-panel { background: transparent; }
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-composer { box-shadow: var(--notebook-paper-shadow); }
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-composer-icon { color: var(--notebook-ink-accent); background: var(--surface-soft); }
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-input-dock .companion-composer {
+  background: var(--surface) !important;
+  background-image: none !important;
+  border-color: var(--notebook-rule-strong) !important;
+}
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-input-dock .companion-composer::after { display: none !important; }
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-composer textarea::placeholder { color: var(--muted); opacity: 1; }
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-prompt-chips > button:hover { color: var(--text); background: var(--surface-soft); border-color: color-mix(in srgb, var(--notebook-ink-accent) 46%, var(--line)); }
+html[data-theme="notebook"] .app-shell .companion-workspace :is(.companion-context-scope, .companion-context-section > :not(.companion-context-section__toggle), .companion-context-empty, .companion-gap-card, .companion-memory-list, .companion-resource-list) { color: var(--text); background: var(--surface); border-color: var(--notebook-rule-strong); }
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-context-section__toggle { color: var(--text); background: var(--surface-soft); border-color: var(--notebook-rule-strong); }
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-context-section__toggle strong { color: var(--text); }
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-context-section__toggle small { color: var(--muted); background: transparent; }
+html[data-theme="notebook"] .app-shell .companion-workspace :is(.companion-sidepanel, .companion-history-panel, .companion-settings-panel) { color: var(--text); background: var(--surface); border-color: var(--notebook-rule-strong); box-shadow: var(--notebook-paper-shadow); }
+html[data-theme="notebook"] .app-shell .companion-workspace :is(.companion-sidepanel.is-settings, .companion-sidepanel.is-context, .companion-sidepanel.is-history) {
+  color: var(--text);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 29px, color-mix(in srgb, var(--blue) 7%, transparent) 30px),
+    var(--surface);
+}
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-settings-section__toggle {
+  color: var(--text);
+  background: var(--surface-soft);
+  border-color: var(--notebook-rule-strong);
+  border-radius: 6px 10px 7px 9px;
+}
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-settings-section__toggle strong,
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-settings-section__toggle small { color: var(--text); }
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-settings-section__content {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--notebook-rule-strong);
+}
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-setting-options > button,
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-detail-options > button,
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-setting-switches > button {
+  color: var(--text);
+  background: transparent;
+  border-color: var(--notebook-rule-strong);
+}
+html[data-theme="notebook"] .app-shell .companion-workspace :is(.companion-setting-options > button.is-active, .companion-detail-options > button.is-active) {
+  color: var(--text);
+  background: var(--surface-soft);
+  border-color: color-mix(in srgb, var(--notebook-ink-accent) 46%, var(--line));
+}
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-settings-saved { color: var(--muted); }
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-sidepanel:is(.is-settings, .is-context, .is-history) {
+  --coach-drawer-title: var(--text);
+  --coach-drawer-body: var(--text);
+  --coach-drawer-text: var(--text);
+  --coach-drawer-muted: var(--muted);
+  --coach-drawer-faint: color-mix(in srgb, var(--muted) 72%, var(--surface));
+  --coach-drawer-accent: color-mix(in srgb, var(--notebook-ink-accent) 82%, var(--text));
+  --coach-drawer-accent-strong: color-mix(in srgb, var(--notebook-ink-accent) 88%, var(--text));
+  --coach-drawer-mint: color-mix(in srgb, var(--mint) 72%, var(--text));
+  --coach-drawer-control: var(--surface-soft);
+  --coach-drawer-hover: color-mix(in srgb, var(--notebook-ink-accent-soft) 26%, var(--surface));
+  --coach-drawer-line: var(--notebook-rule-strong);
+  --coach-drawer-line-soft: color-mix(in srgb, var(--line) 72%, var(--text));
+}
+html[data-theme="notebook"] .app-shell .companion-sidepanel:is(.is-settings, .is-context, .is-history) :is(h2, h3, strong, p, span, small, button, input, a, time) { color: var(--text); }
+html[data-theme="notebook"] .app-shell .companion-sidepanel:is(.is-settings, .is-context, .is-history) :is(p, small, .companion-panel-note, .companion-context-header > span) { color: var(--muted); }
+html[data-theme="notebook"] .app-shell .companion-sidepanel:is(.is-settings, .is-context, .is-history) :is(button, input, .companion-history-search, .companion-history-filter, .companion-history-favorites, .companion-history-period, .companion-history-archive, .companion-history-date-picker, .companion-history-group .companion-thread-item) { background: var(--surface-soft); border-color: var(--notebook-rule-strong); }
+html[data-theme="notebook"] .app-shell .companion-sidepanel:is(.is-settings, .is-context, .is-history) :is(button:hover, button:focus-visible, .companion-history-favorites:hover) { background: var(--surface); border-color: color-mix(in srgb, var(--notebook-ink-accent) 46%, var(--line)); }
+
+/* Floating Pilo hint: one paper close control, no stacked pseudo-element tile. */
+html[data-theme="notebook"] .pilo-companion .pilo-companion__hint-dismiss { position: relative; color: var(--text); background: transparent; border: 0; box-shadow: none; }
+html[data-theme="notebook"] .pilo-companion .pilo-companion__hint-dismiss::before { display: none; }
+html[data-theme="notebook"] .pilo-companion .pilo-companion__hint-dismiss > svg { width: 24px; height: 24px; padding: 5px; color: var(--muted); background: var(--surface-soft); border: 1px solid var(--notebook-rule-strong); border-radius: 7px 10px 8px 9px; }
+
+/* Goal detail: keep the product structure, but make every active layer read as
+   one restrained paper workspace instead of native cards pasted on paper. */
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope:has(.goal-detail-page) {
+  --goal-title-accent: color-mix(in srgb, var(--notebook-ink-accent) 82%, var(--text));
+  --workspace-accent: color-mix(in srgb, var(--notebook-ink-accent) 82%, var(--text));
+  --workspace-accent-soft: color-mix(in srgb, var(--notebook-ink-accent-soft) 48%, var(--surface));
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope .goal-detail-header {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 29px, color-mix(in srgb, var(--blue) 7%, transparent) 30px),
+    var(--surface);
+  border: 1.5px solid var(--notebook-rule-strong);
+  border-radius: 7px 13px 8px 11px;
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope .goal-detail-title-line .goal-status {
+  color: color-mix(in srgb, var(--notebook-ink-accent) 84%, var(--text)) !important;
+  background: color-mix(in srgb, var(--notebook-ink-accent-soft) 38%, var(--surface)) !important;
+  border-color: color-mix(in srgb, var(--notebook-ink-accent) 38%, var(--line));
+  border-radius: 5px 8px 6px 7px;
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope :is(.goal-detail-left, .goal-detail-right) {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 29px, color-mix(in srgb, var(--blue) 6%, transparent) 30px),
+    var(--surface);
+  border: 1.5px solid var(--notebook-rule-strong);
+  border-radius: 7px 12px 8px 10px;
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope :is(.goal-primary-tabs, .goal-right-tabs) {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 74%, var(--text)) !important;
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope :is(.goal-primary-tab, .goal-right-tab) {
+  color: var(--text);
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope :is(.goal-primary-tab, .goal-right-tab)[aria-pressed="true"] {
+  color: color-mix(in srgb, var(--notebook-ink-accent) 84%, var(--text));
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope :is(.goal-primary-tab, .goal-right-tab)[aria-pressed="true"]::after {
+  height: 2px;
+  background: color-mix(in srgb, var(--notebook-ink-accent) 78%, var(--text));
+  border-radius: 43% 57% 46% 54%;
+  transform: rotate(-.35deg);
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope .goal-task-empty {
+  min-height: clamp(230px, 38vh, 350px);
+  align-content: start;
+  padding-top: clamp(70px, 11vh, 104px);
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope :is(.goal-task-empty-icon, .goal-execution-empty-icon) {
+  color: color-mix(in srgb, var(--notebook-ink-accent) 84%, var(--text));
+  background: color-mix(in srgb, var(--notebook-ink-accent-soft) 46%, var(--surface));
+  border: 1.5px solid color-mix(in srgb, var(--notebook-ink-accent) 34%, var(--line));
+  border-radius: 46% 54% 49% 51%;
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope .goal-task-empty p,
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope .goal-execution-empty-content > p {
+  color: var(--muted);
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope :is(.goal-task-empty button, .goal-execution-empty-content > button) {
+  color: var(--surface);
+  background: color-mix(in srgb, var(--notebook-ink-accent) 80%, var(--text));
+  border-color: color-mix(in srgb, var(--notebook-ink-accent) 72%, var(--text));
+  border-radius: 6px 9px 7px 8px;
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope .goal-execution-metrics {
+  background: transparent;
+  border-bottom-color: var(--notebook-rule-strong);
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope :is(.goal-progress-summary, .goal-execution-kpis) {
+  background: transparent;
+  border-color: var(--notebook-rule-strong);
+  box-shadow: none;
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope :is(.goal-progress-metric-heading > svg, .goal-execution-kpis dt > svg, .goal-execution-section-header > span > svg) {
+  color: color-mix(in srgb, var(--notebook-ink-accent) 82%, var(--text));
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope .goal-execution-kpis > div {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--line) 72%, var(--text));
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope .goal-execution-capacity-track {
+  background: color-mix(in srgb, var(--line) 42%, var(--surface));
+}
+
+html[data-theme="notebook"] .app-shell .tech-goal-workspace-scope .goal-execution-capacity-track > i {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--notebook-ink-accent) 72%, var(--text)), color-mix(in srgb, var(--mint) 60%, var(--text)));
+}
+
+/* Companion: a broad journal entry, quiet annotations and one paper composer. */
+html[data-theme="notebook"] .app-shell .companion-workspace {
+  --comp-violet: color-mix(in srgb, var(--notebook-ink-accent) 82%, var(--text));
+  --comp-violet-bright: color-mix(in srgb, var(--notebook-ink-accent) 88%, var(--text));
+  --comp-cyan: color-mix(in srgb, var(--blue) 56%, var(--text));
+  --comp-mint: color-mix(in srgb, var(--mint) 68%, var(--text));
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-commandbar,
+html[data-theme="notebook"] .app-shell .companion-workspace.is-light .companion-commandbar {
+  margin: 8px 14px 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 29px, color-mix(in srgb, var(--blue) 7%, transparent) 30px),
+    var(--surface);
+  border: 1.5px solid var(--notebook-rule-strong);
+  border-bottom-width: 2px;
+  border-radius: 7px 13px 8px 11px;
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-commandbar::before {
+  display: none;
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace :is(.companion-goal-trigger, .companion-settings-link, .companion-icon-button) {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace :is(.companion-goal-trigger, .companion-settings-link, .companion-icon-button):is(:hover, :focus-visible) {
+  color: var(--text);
+  background: color-mix(in srgb, var(--notebook-ink-accent-soft) 24%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--notebook-ink-accent) 52%, var(--line));
+  outline: none;
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-feed {
+  width: min(900px, calc(100% - 40px));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-insight-card.is-opening-card {
+  width: min(720px, 100%);
+  max-width: 720px;
+  margin-inline: auto;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 29px, color-mix(in srgb, var(--blue) 7%, transparent) 30px),
+    var(--surface);
+  border: 1.5px solid var(--notebook-rule-strong);
+  border-radius: 6px 11px 7px 9px;
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-opening-card-actions > button {
+  color: color-mix(in srgb, var(--notebook-ink-accent) 82%, var(--text));
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--notebook-ink-accent) 30%, transparent);
+  border-radius: 0;
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-insight-meta {
+  color: var(--muted);
+  border-color: color-mix(in srgb, var(--line) 68%, var(--text));
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-insight-card.is-opening-card > footer > button.is-primary {
+  color: color-mix(in srgb, var(--notebook-ink-accent) 86%, var(--text));
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--notebook-ink-accent) 62%, var(--line));
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-input-dock {
+  width: min(900px, calc(100% - 40px));
+  margin-inline: auto;
+  padding: 10px 0 14px;
+  background: transparent;
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-prompt-chips {
+  gap: 14px;
+  padding-inline: 10px;
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace :is(.companion-prompt-chips > button, .companion-more-capabilities > button) {
+  min-height: 36px;
+  padding-inline: 2px;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-prompt-chips > button::after {
+  background: color-mix(in srgb, var(--notebook-ink-accent) 28%, transparent);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-prompt-chips > button:hover::after {
+  background: color-mix(in srgb, var(--notebook-ink-accent) 68%, var(--text));
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-input-dock .companion-composer {
+  min-height: 60px;
+  padding: 6px 8px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 29px, color-mix(in srgb, var(--blue) 6%, transparent) 30px),
+    var(--surface) !important;
+  border: 1.5px solid var(--notebook-rule-strong) !important;
+  border-radius: 6px 11px 7px 9px;
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-input-dock .companion-composer:focus-within {
+  border-color: color-mix(in srgb, var(--notebook-ink-accent) 56%, var(--text)) !important;
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--notebook-ink-accent) 14%, transparent), 0 0 0 3px color-mix(in srgb, var(--notebook-ink-accent) 9%, transparent);
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-composer-icon {
+  color: color-mix(in srgb, var(--notebook-ink-accent) 84%, var(--text));
+  background: transparent;
+  border-right: 1px solid color-mix(in srgb, var(--line) 68%, var(--text));
+  border-radius: 0;
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-composer-side > button:not(:disabled) {
+  color: var(--surface);
+  background: color-mix(in srgb, var(--notebook-ink-accent) 80%, var(--text));
+  border-color: color-mix(in srgb, var(--notebook-ink-accent) 74%, var(--text));
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+@media (max-width: 760px) {
+  html[data-theme="notebook"] .app-shell .companion-workspace :is(.companion-feed, .companion-input-dock) {
+    width: calc(100% - 20px);
+  }
+
+  html[data-theme="notebook"] .app-shell .companion-workspace .companion-commandbar {
+    margin-inline: 8px;
+  }
+}
+
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-sidepanel.is-settings .companion-settings-scroll :is(.companion-settings-section__toggle, .companion-setting-options > button) {
+  background:transparent; border-color:transparent; box-shadow:none; border-radius:10px;
+}
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-sidepanel.is-settings .companion-settings-scroll :is(.companion-settings-section__toggle:hover, .companion-setting-options > button:hover, .companion-setting-options > button.is-active) { background:var(--surface-soft); }
+html[data-theme="notebook"] .app-shell .companion-workspace .companion-sidepanel.is-settings .companion-setting-options > button.is-active > span > strong { color:var(--coach-drawer-accent-strong); }

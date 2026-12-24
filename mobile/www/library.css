@@ -1,0 +1,1113 @@
+/* Projects and journals use the materials of the active calendar. */
+.library {
+  background: var(--paper);
+}
+.library header {
+  background: transparent;
+}
+.library .hero {
+  height: auto;
+  padding: 7px var(--gutter) 34px;
+}
+html[data-style='paper'] .library .hero {
+  padding-block: 12px 37px;
+}
+.library main {
+  margin-top: -18px;
+  padding-inline: var(--gutter);
+  border-radius: 0;
+  background: none;
+}
+.library .summary h1 {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 38px;
+  font-weight: 560;
+  line-height: 1.25;
+  margin: 0 0 8px;
+}
+.library .summary p {
+  font-size: 14px;
+  white-space: normal;
+}
+.library .summary {
+  min-width: 0;
+  flex: 1;
+}
+.library .projectHead {
+  padding: 3px 0 6px;
+}
+.library .projectHead h2 {
+  font-weight: 560;
+}
+.library .archive, .library .detailSection, .library .list > .empty {
+  margin-top: 14px;
+  padding: 4px 14px 8px;
+  border: 1px solid var(--rim, var(--line));
+  border-top-color: var(--rim-top, var(--line));
+  border-radius: var(--panel-radius, 20px);
+  background: var(--panel-fill, var(--fog));
+}
+.library .list > .empty {
+  padding-block: 28px;
+  gap: 6px;
+}
+.library .archive h2, .detailSection > .projectHead {
+  padding: 4px 0;
+  margin: 0;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+}
+.library .detailSection > .hint {
+  padding-block: 13px 8px;
+}
+.library .activeProjects .projectHead h2 small, .library .archive h2 small {
+  font: 500 12px/1.5 -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.library .projectHead h2, .library .archive h2 {
+  align-items: center;
+}
+.library .activeProjects .projectHead {
+  padding: 0 2px 6px;
+}
+.library .activeProjects .projectHead:after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--rim-top, var(--line)), transparent);
+  margin-inline: 5px;
+}
+.activeProjects [data-new-project] {
+  order: 1;
+}
+.library .traveling {
+  position: relative;
+  z-index: 2;
+  transition: none;
+}
+.library .projectInfo .cover {
+  padding-block: 23px;
+}
+.library .projectInfo .coverText strong {
+  font-size: 22px;
+}
+.library .projectBack {
+  padding-block: 0 5px;
+}
+.library .detailSection .tasks + .tasks {
+  border-top: 1px solid var(--line);
+}
+[data-style='rose'] .library :is(.detailSection, .archive) {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding-inline: 0;
+}
+.library .cover {
+  grid-template-rows: auto auto auto;
+  gap: 12px;
+  min-height: 0;
+  padding: 18px;
+}
+.library .coverText {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+.library .coverText strong {
+  font-size: 19px;
+  font-weight: 570;
+  letter-spacing: -0.2px;
+}
+.library .coverValue {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  white-space: nowrap;
+  font-size: 27px;
+}
+.library .coverMeter {
+  grid-column: 1/-1;
+  grid-row: 2;
+}
+.library .coverCounts {
+  grid-row: 3;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.library .projectInfo p {
+  margin: 14px 0 5px;
+  line-height: 1.75;
+}
+.library .tasks,
+.library .noteWrap,
+.library .list > .hint {
+  margin-inline: 0;
+}
+.library .tasks .item:not(.tracking, .revealed, .lifted) .face {
+  background: transparent;
+}
+.library .tasks .details {
+  padding: 11px 0;
+  min-height: 57px;
+}
+.library .details small {
+  font-size: 12px;
+}
+.library .projectRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+.library .projectRow small {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.library .empty {
+  padding-top: 42px;
+}
+.library .empty button {
+  margin-top: 9px;
+}
+html[data-style][data-motion] .library header:after {
+  content: none;
+  animation: none;
+}
+html:is([data-style='mist'], [data-style='ink']) .library .summary {
+  text-shadow: 0 1px 8px #2318316e;
+}
+
+/* Keep the 44px task action inside the metadata row, above the title. */
+:is([data-style='mist'], [data-style='rose'], [data-style='dots'])
+  .library
+  .noteWrap
+  [data-from-note] {
+  top: 0;
+  padding-top: 10px;
+}
+:is([data-style='mist'], [data-style='rose'], [data-style='dots'])
+  .library
+  .note
+  span {
+  text-wrap: pretty;
+}
+
+/* Moon bay: orbital completion dials and a chain of star points. */
+html[data-style='mist'] .library .scenery {
+  inset: var(--safe-top) 0 0;
+  /* Blend the scene into the status bar without stretching the artwork. */
+  --sky-fade: linear-gradient(transparent, black min(var(--safe-top), 36px), black 68%, transparent 100%);
+  -webkit-mask-image: var(--sky-fade);
+  mask-image: var(--sky-fade);
+  background-size: 100% 100%;
+  background-image:
+    linear-gradient(180deg, #211b405e, transparent 38%),
+    linear-gradient(100deg, #2822458f, transparent 84%), var(--scene);
+}
+
+/* Place the character on the illuminated edge of the same moon as Today. */
+[data-style='mist'] .library .hero {
+  min-height: clamp(141px, 40vw, 200px);
+  padding-block: 3px 32px;
+  align-items: flex-start;
+}
+[data-style='mist'] .library .scenery:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 76%, #191728 100%);
+}
+[data-style='mist'] .library header {
+  background: linear-gradient(#3d3858 0%, #191728 76%);
+}
+.moonGuide {
+  position: absolute;
+  right: 14%;
+  bottom: 34%;
+  height: calc((100% - var(--safe-top)) * 0.46);
+  width: 30%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.moonGuide img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 98%;
+  filter: drop-shadow(0 1px 1px #fdd8b3a1) drop-shadow(0 4px 4px #29124444);
+}
+.moonGuide:before {
+  content: '';
+  position: absolute;
+  bottom: -3%;
+  width: 60%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #41214d88, transparent 68%);
+}
+.moonGuide:active img {
+  scale: 0.97;
+}
+.moonReview {
+  overflow-wrap: anywhere;
+  padding-right: 22px;
+}
+.moonReview small {
+  display: block;
+  color: var(--muted);
+  margin-top: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='immersive']:not(.paused) .moonGuide img {
+    animation: breathe 4.5s ease-in-out infinite alternate;
+  }
+}
+[data-style='mist'] .library .cover {
+  grid-template-rows: auto auto;
+  gap: 10px 14px;
+  border-radius: 24px;
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(130%);
+  background:
+    radial-gradient(ellipse at 95% 0, #f6a6dd38, transparent 65%),
+    linear-gradient(115deg, #906aa775, #48325380);
+  --beam: #ffcff0;
+  border: 1px solid #dfcaff26;
+  border-top-color: #eddcff76;
+  box-shadow:
+    inset 0 1px 1px #fff1,
+    0 8px 26px #0e092722;
+}
+[data-style='mist'] .library .cover.tide {
+  --beam: #d8d5f7;
+  background:
+    radial-gradient(ellipse at 93% 8%, #a19cd340, transparent 65%),
+    linear-gradient(115deg, #7776aa66, #38345178);
+}
+[data-style='mist'] .library .cover:before {
+  content: '';
+  position: absolute;
+  right: -70px;
+  top: -44px;
+  width: 208px;
+  height: 186px;
+  border: 1px solid #e5daff17;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  box-shadow:
+    0 0 0 16px #e3d9ff06,
+    0 0 0 32px #e3d9ff04;
+  z-index: -1;
+}
+[data-style='mist'] .library .coverCounts {
+  grid-row: 2;
+  grid-column: 1;
+  color: var(--beam);
+}
+[data-style='mist'] .library .coverValue {
+  grid-row: 1/3;
+  position: relative;
+  width: 67px;
+  height: 67px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  letter-spacing: -0.75px;
+}
+[data-style='mist'] .coverValue sup {
+  font-size: 11px;
+}
+.library .orbitMeter {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: #f2eaff20;
+  stroke-width: 3;
+}
+.orbitMeter circle + circle {
+  stroke: var(--beam);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px var(--beam));
+}
+/* The calendar rail follows the same dates as Twilight, with a star at
+   each entry and a softer tint on the most recent one. */
+[data-style='mist'] .library {
+  --journal-track: #efbeeb59;
+  --journal-light: #fff2df;
+  --journal-halo: 0 0 6px 2px #f6cdffcf, 0 0 16px 4px #b484ff80;
+}
+[data-style='mist'] .library .note {
+  padding-block: 18px 19px;
+  border: none;
+}
+[data-style='mist'] .library .dateRail {
+  width: clamp(48px, 14vw, 61px);
+}
+[data-style='mist'] .library .withDate .note {
+  padding-left: calc(clamp(48px, 14vw, 61px) + 20px);
+}
+[data-style='mist'] .library .dateRail b {
+  font:
+    30px/1.14 Georgia,
+    serif;
+  color: #ffd6f0;
+}
+[data-style='mist'] .library .dateRail:before {
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 22px;
+  width: 15px;
+  height: 15px;
+  background: #f8e6ff;
+  clip-path: polygon(
+    50% 0,
+    61% 37%,
+    100% 50%,
+    61% 61%,
+    50% 100%,
+    39% 61%,
+    0 50%,
+    39% 37%
+  );
+}
+[data-style='mist'] .library .dateRail:after {
+  width: 5px;
+  height: 5px;
+  top: 27px;
+  right: -3px;
+}
+html:is([data-style='mist'], [data-style='ink']) .withNotes .noteWrap {
+  margin-bottom: 13px;
+  border: 1px solid var(--rim);
+  border-top-color: var(--rim-top);
+  border-radius: var(--panel-radius, 19px);
+  background: var(--panel-fill);
+}
+html:is([data-style='mist'], [data-style='ink']) .withNotes .note,
+html:is([data-style='mist'], [data-style='ink']) .withNotes [data-from-note] {
+  padding-right: 12px;
+}
+html:is([data-style='mist'], [data-style='ink']) .withNotes .dateRail {
+  align-items: center;
+  text-align: center;
+  padding-inline: 3px;
+}
+html:is([data-style='mist'], [data-style='ink']) .withNotes .noteWrap:not(.withDate) .note {
+  padding-left: 15px;
+}
+[data-style='mist'] .library.withNotes {
+  --panel-fill: linear-gradient(112deg, #b782bc32, #78639f24 42%, #695e8629);
+  --rim: #ebc3f346;
+}
+[data-style='mist'] .library .noteWrap:first-child {
+  background: radial-gradient(
+    ellipse 54px 50px at calc(clamp(48px, 14vw, 61px) - 1px) 30px,
+    #a77fff27,
+    transparent 63%
+  ), var(--panel-fill);
+}
+[data-style='mist'] .library .noteWrap:last-child .dateRail {
+  border-image: linear-gradient(var(--journal-track) 28px, transparent 90%) 1;
+}
+[data-style='mist'] .library .tick {
+  border-radius: 50%;
+}
+[data-style='mist'] .library .noteMeta {
+  color: #d4d0ef;
+}
+:is([data-style='mist'], [data-style='rose'])
+  .library
+  :is(.note, .coverText)
+  strong {
+  font:
+    600 20px/1.42 'Songti SC',
+    'STSong',
+    serif;
+  letter-spacing: 0.6px;
+}
+[data-style='mist'] .library .coverValue:before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent 47%,
+    #cab4ff16 61%,
+    transparent 72%
+  );
+}
+[data-style='mist'] .library .cover:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 72% 27%,
+      #feefff 1px,
+      #d09bff55 1.5px,
+      transparent 6px
+    ),
+    radial-gradient(circle at 64% 76%, #ffebffab 0.8px, transparent 1.3px),
+    radial-gradient(circle at 58% 44%, #efe2ff7a 0.65px, transparent 1px),
+    radial-gradient(circle at 96% 66%, #fff9 1px, transparent 1.4px),
+    linear-gradient(125deg, #ffffff08, transparent 57%, #cbc3ff0a);
+  -webkit-mask-image: linear-gradient(90deg, transparent 47%, black 74%);
+  mask-image: linear-gradient(90deg, transparent 47%, black 74%);
+}
+
+/* Twilight: deadlines and journal entries use the same calendar rail. */
+[data-style='ink'] .library .cover {
+  display: grid;
+  padding: 20px 0 20px 20px;
+  gap: 9px 8px;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  border-left: 1px solid #d7c4ed45;
+  overflow: visible;
+  margin: 0 0 0 5px;
+  width: calc(100% - 5px);
+}
+[data-style='ink'] .library .cover.withDeadline {
+  grid-template-columns: 53px minmax(0, 1fr) auto;
+  border-left: none;
+  margin: 0;
+  padding-left: 0;
+  width: 100%;
+}
+[data-style='ink'] .withDeadline .coverText,
+[data-style='ink'] .withDeadline .coverCounts,
+[data-style='ink'] .withDeadline .coverMeter {
+  grid-column: 2/-1;
+  margin-left: 19px;
+}
+[data-style='ink'] .withDeadline .coverText {
+  grid-column: 2;
+}
+[data-style='ink'] .library .withDeadline .coverValue {
+  grid-column: 3;
+}
+[data-style='ink'] .library .coverValue {
+  font-size: 22px;
+  font-weight: 340;
+  letter-spacing: -0.3px;
+}
+[data-style='ink'] .library .coverText strong {
+  font-size: 20px;
+}
+[data-style='ink'] .library .coverMeter {
+  height: 2px;
+}
+[data-style='ink'] .library .coverMeter b:not(.zero):after {
+  box-shadow: 0 0 9px 2px #e3c3ff99;
+}
+[data-style='ink'] .library .cover + .cover {
+  margin-top: 0;
+}
+[data-style='ink'] .library .coverCounts {
+  font-size: 12px;
+}
+[data-style='ink'] .library .archive {
+  padding-top: 14px;
+}
+[data-style='ink'] .library .tick {
+  border-radius: 50%;
+  border-width: 1px;
+}
+[data-style='ink'] .library .projectInfo p {
+  margin-left: 0;
+}
+[data-style='ink'] .library .withDeadline {
+  min-height: 122px;
+}
+
+/* Frosted courtyard: an unbroken translucent pane above the terrace. */
+
+[data-style='rose'] .library .hero {
+  min-height: var(--terrace-title);
+  align-items: flex-start;
+  padding-top: 8px;
+}
+[data-style='rose'] .library main {
+  margin-top: -12px;
+  padding-inline: 12px;
+}
+[data-style='rose'] .library .list {
+  padding: 6px 19px 16px;
+}
+[data-style='rose'] .library .summary {
+  color: #271f35;
+  text-shadow: 0 1px 6px #fff;
+}
+[data-style='rose'] .library .summary h1 {
+  font:
+    600 42px/1.25 'Songti SC',
+    'STSong',
+    serif;
+  letter-spacing: 3px;
+}
+[data-style='rose'] .library .summary p {
+  font-weight: 510;
+  color: #4b4059;
+  gap: 8px;
+}
+[data-style='rose'] .library .summary p:before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: #ac7ad5;
+}
+[data-style='rose'] .library .projectHead {
+  padding: 3px 0;
+}
+[data-style='rose'] .library .cover {
+  background: none;
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+  padding: 14px 0 20px;
+  gap: 10px;
+}
+[data-style='rose'] .library .cover + .cover,
+[data-style='rose'] .library .archive {
+  border-top: 1px solid var(--line);
+  margin: 0;
+  padding-top: 18px;
+}
+[data-style='rose'] .library .coverMeter {
+  height: 6px;
+  background: #82689126;
+  box-shadow: inset 0 1px 2px #67347812;
+}
+[data-style='rose'] .library .coverMeter b {
+  background: linear-gradient(90deg, #b887f5, #7740b4);
+}
+
+/* Translucent stationery sits directly on the terrace in the journal.
+   Project detail keeps its single glass surface. */
+html[data-style='rose'] .app.withNotes .list {
+  padding: 0 6px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-style='rose'] .library .noteWrap {
+  --journal-grain: url(assets/grain.svg);
+  --grain-strength: 0.075;
+  --journal-leading: 24px;
+  --journal-rule: #88679228;
+  --journal-fold: 22px;
+  --journal-corner: #efe3fa;
+  --fold-crease: #cab7e1;
+  --fold-back: transparent;
+  position: relative;
+  margin: 0 0 14px;
+  border-radius: 16px 16px 0 16px;
+  filter: drop-shadow(0 6px 8px #51316812);
+}
+[data-style='rose'] .library .noteWrap:nth-child(even) {
+  --journal-corner: #f8e4db;
+  --fold-crease: #e6bfb1;
+}
+[data-style='rose'] .library .noteWrap:before {
+  border-radius: inherit;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--journal-fold)),
+    calc(100% - var(--journal-fold)) 100%,
+    0 100%
+  );
+}
+[data-style='rose'] .library .note {
+  padding: 17px 19px 21px 22px;
+  border: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 10px,
+      #b380b32e 10px 11px,
+      transparent 11px
+    ),
+    linear-gradient(120deg, #fffefbcb, #fffaf792 50%, #f9f1ffaf);
+  -webkit-backdrop-filter: blur(14px) saturate(116%);
+  backdrop-filter: blur(14px) saturate(116%);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--journal-fold)),
+    calc(100% - var(--journal-fold)) 100%,
+    0 100%
+  );
+  box-shadow:
+    inset 0 1px 1px white,
+    inset 0 0 0 1px #fff9;
+}
+[data-style='rose'] .library .noteWrap [data-from-note] {
+  right: 12px;
+}
+[data-style='rose'] .library .coverMeter b:not(.zero):after {
+  box-sizing: border-box;
+  right: -3px;
+  top: -2px;
+  bottom: -2px;
+  width: 10px;
+  border: 2px solid #fff9;
+  border-radius: 50%;
+  box-shadow: 0 0 9px #a763e7b3;
+}
+[data-style='rose'] .library .coverValue {
+  font:
+    400 29px/1 Georgia,
+    serif;
+  color: #714093;
+}
+[data-style='rose'] .library .tick {
+  border-radius: 50%;
+}
+[data-style='rose'] .library .list > .empty {
+  border-radius: 30px;
+  background: #fffaf5ce;
+  padding-block: 26px;
+}
+
+/* Folding week becomes a bound project index and ruled sheets. */
+[data-style='paper'] .library .cover {
+  padding-left: 63px;
+  gap: 10px;
+}
+[data-style='paper'] .library .indexTab {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: grid;
+  place-items: center;
+  width: 45px;
+  color: #fff;
+  background: linear-gradient(100deg, #74528d, #9975b7 81%, #72518c);
+  font:
+    italic 22px Georgia,
+    serif;
+  box-shadow: 2px 0 5px #32203a24;
+  clip-path: polygon(0 0, 100% 0, 88% 45%, 100% 100%, 0 100%);
+}
+[data-style='paper'] .library .tide .indexTab {
+  background: linear-gradient(100deg, #574f64, #83758e 82%, #665b71);
+}
+[data-style='paper'] .library .coverMeter {
+  height: 3px;
+  border-radius: 0;
+}
+[data-style='paper'] .library .coverValue {
+  font:
+    400 26px Georgia,
+    serif;
+}
+[data-style='paper'] .library .tasks .item {
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+[data-style='paper'] .library .tasks .details {
+  border: 0;
+}
+[data-style='paper'] .library .tick {
+  border-radius: 4px;
+}
+
+/* Dot matrix: use the clock glyphs for counts and a calibrated progress scale. */
+.matrixCount {
+  display: block;
+  width: auto;
+  height: 52px;
+  max-width: min(39vw, 175px);
+  fill: var(--ink);
+  stroke: none;
+}
+
+[data-style='dots'] .library .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 17px 12px;
+  align-items: center;
+  padding-block: 6px 28px;
+}
+[data-style='dots'] .library .summary h1 {
+  font-weight: 740;
+  font-size: 40px;
+  color: #101019;
+  margin-bottom: 4px;
+}
+[data-style='dots'] .library .summary p {
+  font-weight: 500;
+  color: #565262;
+}
+.matrixTotal {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+}
+.matrixTotal span {
+  font-size: 13px;
+  font-weight: 580;
+}
+.activityStrip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-column: 1/-1;
+  gap: 4px;
+}
+.activityStrip button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  padding-block: 3px;
+  color: var(--ink);
+}
+.activityStrip button:disabled {
+  opacity: 1;
+  color: var(--muted);
+  cursor: default;
+}
+.activityStrip button:not(:disabled):is(:hover, :focus-visible) {
+  background: var(--tint);
+  border-radius: 8px;
+}
+.activityStrip i {
+  position: relative;
+  display: block;
+  width: 36px;
+  height: 24px;
+  background: #e2dfea;
+  -webkit-mask: radial-gradient(circle, #000 1.9px, transparent 2.2px) 0 0 / 6px
+    6px;
+  mask: radial-gradient(circle, #000 1.9px, transparent 2.2px) 0 0 / 6px 6px;
+}
+.activityStrip i:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--height);
+  background: linear-gradient(#966cfe, #5a33d1);
+  transform-origin: bottom;
+}
+.activityStrip small {
+  font:
+    500 12px/1.5 ui-monospace,
+    Menlo,
+    monospace;
+}
+.activityStrip button:enabled small {
+  font-weight: 680;
+  color: var(--accent);
+}
+.activityStrip button.overdueMark i:before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 1px;
+  right: 1px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f39a9d;
+  box-shadow: 0 0 0 3px #f39a9d2b;
+}
+.activityStrip button.overdueMark small {
+  color: #bd697d;
+}
+.matrixMeta {
+  display: flex;
+  grid-column: 1/-1;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.matrixMeta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.matrixMeta i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #f39a9d;
+}
+.matrixMeta .matrixUnscheduled i {
+  background: #a58bf3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='minimal']) .activityStrip i:after {
+    animation: fillCells 0.46s steps(4);
+  }
+}
+@keyframes fillCells {
+  from {
+    transform: scaleY(0);
+  }
+}
+[data-style='dots'] .library .cover {
+  display: grid;
+  row-gap: 12px;
+}
+[data-style='dots'] .library .coverText {
+  grid-column: 2;
+  gap: 7px;
+}
+[data-style='dots'] .library .coverText strong {
+  font-weight: 670;
+}
+[data-style='dots'] .library .coverValue {
+  grid-column: 3;
+  font:
+    600 22px ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: -1px;
+}
+[data-style='dots'] .library .coverMeter,
+[data-style='dots'] .library .coverCounts {
+  grid-column: 2/-1;
+}
+[data-style='dots'] .library .coverMeter {
+  height: 6px;
+  border-radius: 0;
+  background: #e2dfeb;
+  -webkit-mask-image: repeating-linear-gradient(
+    90deg,
+    black 0 4px,
+    transparent 4px 7px
+  );
+  mask-image: repeating-linear-gradient(
+    90deg,
+    black 0 4px,
+    transparent 4px 7px
+  );
+}
+[data-style='dots'] .library .coverMeter b {
+  background: var(--accent);
+  border-radius: 0;
+}
+[data-style='dots'] .library .coverMeter b:after {
+  display: none;
+}
+[data-style='dots'] .library .indexTab,
+[data-style='dots'] .library .serial {
+  font:
+    600 12px/18px ui-monospace,
+    Menlo,
+    monospace;
+  color: var(--accent);
+}
+
+/* Continuous-feed paper. The number column is the tear-off strip. */
+[data-style='dots'] .library .noteWrap,
+[data-style='dots'] .library .cover {
+  --journal-grain: url(assets/grain.svg);
+  --grain-strength: 0.09;
+  background: linear-gradient(90deg, #f0edf9 0 39px, #fffefa 39px);
+  border: 0;
+  border-radius: 3px;
+  box-shadow:
+    0 2px 2px #2420350a,
+    0 6px 14px -7px #342c5530;
+}
+[data-style='dots'] .library .noteWrap + .noteWrap,
+[data-style='dots'] .library .cover + .cover {
+  margin-top: 12px;
+}
+[data-style='dots'] .library :is(.noteWrap, .cover):after {
+  position: absolute;
+  content: '';
+  pointer-events: none;
+  top: 0;
+  bottom: 0;
+  left: 38px;
+  width: 1px;
+  background: repeating-linear-gradient(#8b79b282 0 4px, transparent 4px 8px);
+}
+[data-style='dots'] .library .note {
+  padding: 17px 13px 15px 54px;
+  border: none;
+  gap: 6px;
+}
+[data-style='dots'] .library .noteWrap [data-from-note] {
+  right: 8px;
+}
+[data-style='dots'] .library .cover {
+  padding: 17px 13px 17px 0;
+  grid-template-columns: 39px minmax(0, 1fr) auto;
+  column-gap: 15px;
+}
+[data-style='dots'] .library .indexTab,
+[data-style='dots'] .library .serial {
+  position: absolute;
+  top: 17px;
+  bottom: 10px;
+  left: 0;
+  width: 39px;
+  text-align: center;
+  color: #593ca7;
+  font-size: 12px;
+  line-height: 18px;
+}
+[data-style='dots'] .library :is(.serial, .indexTab):after {
+  content: '';
+  position: absolute;
+  inset: 24px 0 0;
+  background: radial-gradient(circle, #cdc5dd 2.5px, #fff 3px, transparent 4px)
+    center top / 12px 16px repeat-y;
+  -webkit-mask-image: linear-gradient(black calc(100% - 9px), transparent);
+  mask-image: linear-gradient(black calc(100% - 9px), transparent);
+}
+[data-style='dots'] .library .note strong {
+  font-weight: 670;
+}
+[data-style='dots'] .library .noteMeta {
+  font-family: ui-monospace, Menlo, monospace;
+  color: #594778;
+}
+[data-style='dots'] .library .tick {
+  border-radius: 3px;
+  border-color: var(--ink);
+}
+[data-style='dots'] .library .archive {
+  margin-top: 10px;
+}
+@media (max-width: 360px) {
+  .library .summary h1 {
+    font-size: 32px;
+  }
+  .library .summary p {
+    font-size: 12px;
+  }
+  .library .cover {
+    padding: 14px 12px;
+    gap: 8px;
+  }
+  .library .coverText strong {
+    font-size: 17px;
+  }
+  .library .coverCounts {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .library .matrixCount {
+    height: 39px;
+    max-width: 110px;
+  }
+  [data-style='paper'] .library .cover {
+    padding-left: 50px;
+  }
+  [data-style='paper'] .library .indexTab {
+    width: 37px;
+  }
+  [data-style='mist'] .library .coverValue {
+    width: 54px;
+    height: 54px;
+    font-size: 17px;
+  }
+}
+
+/* Paper is a reading surface, so the note index uses typography and rules
+   instead of repeating rounded containers. */
+html[data-style='paper'] .app.library.withNotes .list {
+  padding: 0 2px 28px;
+}
+html[data-style='paper'] .app.library.withNotes .noteWrap {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-style='paper'] .app.library.withNotes .noteWrap:before {
+  display: none;
+}
+html[data-style='paper'] .app.library.withNotes .noteWrap:after {
+  display: block;
+  width: 23px;
+  height: 23px;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-style='paper'] .app.library.withNotes .note {
+  padding: 24px 0 28px;
+  background: none;
+  gap: 10px;
+}
+html[data-style='paper'] .app.library.withNotes .note strong {
+  max-width: 16ch;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -.02em;
+}
+html[data-style='paper'] .app.library.withNotes .note span {
+  display: block;
+  max-width: 36ch;
+  padding: 0;
+  background: none;
+  font-family: 'Songti SC', 'STSong', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.9;
+  -webkit-line-clamp: 3;
+}
+html[data-style='paper'] .app.library.withNotes .noteMeta {
+  padding-right: 72px;
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+html[data-style='paper'] .app.library.withNotes .noteWrap [data-from-note] {
+  top: 12px;
+  right: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+html[data-style='paper'] .app.library.withNotes .noteWrap [data-from-note] svg {
+  width: 14px;
+}
+html[data-style='paper'] .app.library.withNotes .hero {
+  padding-bottom: 30px;
+}
+html[data-style='paper'] .app.library.withNotes .summary h1 {
+  font-family: 'Songti SC', 'STSong', Georgia, serif;
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-style] .app.library .librarySection:not(.activeProjects),
+  html[data-style] .app.withNotes .noteWrap,
+  html[data-style='mist'] .app.library .cover,
+  html[data-style='rose'] .app.library .list,
+  html[data-style='rose'] .app.library .note {
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

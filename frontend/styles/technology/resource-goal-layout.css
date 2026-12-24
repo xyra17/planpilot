@@ -1,0 +1,1014 @@
+/* Resource preview and goal-creation geometry.
+ * This layer is deliberately structural: theme surfaces continue to come from
+ * the native, dark and notebook isolation layers loaded before it. */
+
+/* The name column is the only left-aligned resource-table column. */
+.knowledge-reference-page .knowledge-resource-name-head,
+.knowledge-reference-page .knowledge-resource-name-head > span:first-child,
+.knowledge-reference-page .knowledge-resource-identity,
+.knowledge-reference-page .knowledge-resource-identity > span:last-child,
+.knowledge-reference-page .knowledge-resource-copy {
+  text-align: left !important;
+}
+
+.knowledge-reference-page .knowledge-resource-identity {
+  justify-content: flex-start !important;
+}
+
+/* Full screen means the complete product canvas to the right of the permanent
+ * navigation rail. The information pane remains docked to the far edge and
+ * keeps its existing drag/collapse behavior. */
+@media (min-width: 981px) {
+  .app-shell:has(.knowledge-reference-page) .document-drawer-backdrop:has(.document-drawer.is-fullscreen) {
+    inset: 0 0 0 220px;
+    padding: 0;
+    background: var(--knowledge-panel-soft);
+    backdrop-filter: none;
+  }
+
+  .app-shell:has(.knowledge-reference-page) .document-drawer.is-fullscreen {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .app-shell:has(.knowledge-reference-page) .document-drawer.is-fullscreen .document-drawer-head {
+    flex: 0 0 auto;
+  }
+
+  .app-shell:has(.knowledge-reference-page) .document-drawer.is-fullscreen .document-workspace {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    background: var(--knowledge-panel-soft);
+  }
+
+  .app-shell:has(.knowledge-reference-page) .document-drawer.is-fullscreen .document-preview-pane {
+    width: 100%;
+    min-width: 0;
+    background: var(--knowledge-panel-soft);
+  }
+
+  .app-shell:has(.knowledge-reference-page) .document-drawer.is-fullscreen .document-info-pane {
+    width: var(--document-info-width, 330px);
+    max-width: 100%;
+    justify-self: end;
+    border-left: 1px solid var(--knowledge-line);
+  }
+
+  .app-shell:has(.knowledge-reference-page) .document-drawer.is-fullscreen .markdown-document-preview,
+  .app-shell:has(.knowledge-reference-page) .document-drawer.is-fullscreen .notion-saved-document,
+  .app-shell:has(.knowledge-reference-page) .document-drawer.is-fullscreen .text-document-preview,
+  .app-shell:has(.knowledge-reference-page) .document-drawer.is-fullscreen .office-document-preview {
+    min-width: 100%;
+    min-height: 100%;
+    background: var(--knowledge-panel);
+  }
+}
+
+/* Goal dialogs are centered inside the workspace to the right of the fixed
+ * navigation rail. Creation and editing share the same compact width. */
+.app-shell .tech-goal-form-page.is-dialog.is-editing .tech-goal-create-main {
+  width: min(760px, calc(100vw - 36px));
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating {
+  z-index: 140;
+  padding: 18px;
+}
+
+.app-shell .app-main:has(.tech-goal-form-page.is-dialog.is-creating) {
+  z-index: 130;
+}
+
+body:has(.tech-goal-form-page.is-dialog) .pp-confirm-backdrop {
+  z-index: 170;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-main {
+  width: min(760px, calc(100vw - 36px));
+  height: min(624px, calc(100vh - 36px));
+  max-height: calc(100vh - 36px);
+  padding: 0 28px;
+  border-radius: 20px;
+  scroll-padding-block: 78px 76px;
+}
+
+@media (min-width: 981px) {
+  .app-shell .tech-goal-form-page.is-dialog {
+    inset: 0 0 0 220px;
+    width: auto;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog:is(.is-creating, .is-editing) .tech-goal-create-main {
+    width: min(760px, calc(100vw - 220px - 36px));
+  }
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-dialog-close {
+  position: sticky;
+  top: 18px;
+  right: auto;
+  float: right;
+  width: 38px;
+  height: 38px;
+  margin-right: -5px;
+  margin-bottom: -38px;
+  border-radius: 11px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-dialog-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  gap: 12px;
+  min-height: 70px;
+  margin: 0 -28px;
+  padding: 17px 72px 14px 28px;
+  border-bottom: 1px solid var(--goal-create-border);
+  background: var(--goal-create-panel);
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-heading-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--goal-create-panel));
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-heading-mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-header h1 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-header p {
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step {
+  --goal-step-content-offset: 48px;
+  padding: 14px 0 16px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step-heading {
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step-heading > span {
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step-heading > div {
+  gap: 12px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step-heading h2 {
+  font-size: 18px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step-heading p {
+  font-size: 11px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-type-grid {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--goal-create-border-strong);
+  border-radius: 10px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-type-selection {
+  top: 0;
+  bottom: 0;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-type-option {
+  min-height: 48px;
+  gap: 9px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-type-option strong {
+  font-size: 13px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-type-option svg {
+  width: 18px;
+  height: 18px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-name-field > input {
+  height: 46px;
+  padding-inline: 16px;
+  font-size: 15px;
+}
+
+.app-shell .tech-goal-form-page .tech-goal-plan-grid {
+  display: grid;
+  width: calc(100% - var(--goal-step-content-offset));
+  grid-template-columns: minmax(0, 1fr) minmax(260px, .92fr);
+  gap: 14px 38px;
+  margin-left: var(--goal-step-content-offset);
+  align-items: end;
+}
+
+@media (min-width: 761px) {
+  .app-shell .tech-goal-form-page .tech-goal-plan-grid.has-work-dates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+}
+
+.app-shell .tech-goal-form-page .tech-goal-plan-grid > * {
+  min-width: 0;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-plan-grid.has-current-level > .tech-goal-segment-section:nth-child(1) { grid-column: 1; grid-row: 1; }
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-plan-grid.has-current-level > .tech-goal-segment-section:nth-child(2) { grid-column: 2; grid-row: 1; }
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-plan-grid:not(.has-work-dates) .tech-goal-date-field {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-plan-grid .tech-goal-duration-field {
+  width: min(100%, 420px);
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-segmented-control,
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-date-trigger,
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-duration-stepper {
+  min-height: 46px;
+  height: 46px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-segmented-control button {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-field > span,
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-section legend {
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-actions {
+  gap: 14px;
+  position: sticky;
+  z-index: 3;
+  bottom: 0;
+  margin: 0 -28px;
+  padding: 13px 28px 17px;
+  background: var(--goal-create-panel);
+  box-shadow: 0 -12px 24px color-mix(in srgb, var(--goal-create-text) 5%, transparent);
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating :is(.tech-goal-secondary-action, .tech-goal-primary-action) {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-secondary-action {
+  min-width: 170px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-primary-action {
+  min-width: 230px;
+}
+
+/* The edit form still uses the same plan fields, arranged in a balanced grid. */
+.app-shell .tech-goal-form-page.is-editing .tech-goal-plan-grid.has-current-level > :nth-child(1) { grid-column: 1; grid-row: 1; }
+.app-shell .tech-goal-form-page.is-editing .tech-goal-plan-grid.has-current-level > :nth-child(2) { grid-column: 2; grid-row: 1; }
+.app-shell .tech-goal-form-page.is-editing .tech-goal-plan-grid.has-current-level > .tech-goal-date-field { grid-column: 1; grid-row: 2; }
+.app-shell .tech-goal-form-page.is-editing .tech-goal-plan-grid.has-current-level > .tech-goal-duration-field { grid-column: 2; grid-row: 2; }
+
+@media (max-width: 720px) {
+  .app-shell .tech-goal-form-page.is-dialog.is-creating {
+    padding: 8px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-main {
+    width: 100%;
+    height: calc(100dvh - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: 0 16px;
+    border-radius: 16px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-dialog-close {
+    top: 14px;
+    right: auto;
+    width: 38px;
+    height: 38px;
+    margin-right: 0;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-header {
+    min-height: 58px;
+    margin-inline: -16px;
+    padding: 14px 52px 13px 16px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-heading-mark {
+    width: 46px;
+    height: 46px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-header h1 { font-size: 22px; }
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-header p { font-size: 12px; }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step {
+    --goal-step-content-offset: 44px;
+    padding: 14px 0 16px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step-heading {
+    gap: 10px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step-heading > span {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step-heading > div {
+    display: block;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step-heading h2 { font-size: 17px; }
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step-heading p { margin-top: 1px; font-size: 10px; }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-type-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-type-option {
+    min-height: 46px;
+  }
+
+  .app-shell .tech-goal-form-page .tech-goal-plan-grid {
+    width: calc(100% - var(--goal-step-content-offset));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-left: var(--goal-step-content-offset);
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-plan-grid > * {
+    width: 100%;
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-plan-grid.has-current-level > .tech-goal-segment-section:nth-child(1),
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-plan-grid.has-current-level > .tech-goal-segment-section:nth-child(2),
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-plan-grid > .tech-goal-date-field,
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-plan-grid > .tech-goal-duration-field {
+    width: 100%;
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: stretch;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    margin-inline: -16px;
+    padding: 12px 16px 14px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating :is(.tech-goal-secondary-action, .tech-goal-primary-action) {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 721px) and (max-height: 720px) {
+  .app-shell .tech-goal-form-page.is-dialog.is-creating {
+    padding: 12px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-main {
+    height: min(610px, calc(100vh - 24px));
+    max-height: min(610px, calc(100vh - 24px));
+    padding: 0 26px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-dialog-close {
+    top: 13px;
+    right: auto;
+    width: 36px;
+    height: 36px;
+    margin-right: -3px;
+    margin-bottom: -36px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-header {
+    min-height: 54px;
+    margin-inline: -26px;
+    padding: 12px 64px 11px 26px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-heading-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-heading-mark svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-header h1 { font-size: 20px; }
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-header p { font-size: 11px; }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step {
+    --goal-step-content-offset: 46px;
+    padding: 8px 0 10px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step-heading {
+    gap: 12px;
+    margin-bottom: 7px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step-heading > span {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step-heading h2 { font-size: 18px; }
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-form-step-heading p { font-size: 11px; }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-type-option {
+    min-height: 46px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-type-option strong { font-size: 14px; }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-name-field > input {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-plan-grid {
+    gap: 9px 34px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-segmented-control,
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-date-trigger,
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-duration-stepper {
+    min-height: 44px;
+    height: 44px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-segmented-control button {
+    min-height: 42px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-field > span,
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-section legend {
+    min-height: 18px;
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-goal-create-actions {
+    margin-inline: -26px;
+    padding: 10px 26px 12px;
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating :is(.tech-goal-secondary-action, .tech-goal-primary-action) {
+    min-height: 44px;
+    font-size: 14px;
+  }
+}
+
+.app-shell .tech-goal-form-page .tech-goal-create-main .tech-work-item-form {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 0 16px;
+}
+
+.app-shell .tech-work-item-form > :not(.tech-goal-name-step, .tech-work-item-dates) {
+  grid-column: 1 / -1;
+}
+
+.app-shell .tech-work-item-form .tech-goal-name-step {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell .tech-work-item-form .tech-goal-name-step .tech-goal-name-field {
+  margin-top: auto;
+}
+
+.app-shell .tech-work-item-form .tech-work-item-dates {
+  border-top: 0;
+}
+
+.app-shell .tech-goal-form-page .tech-work-item-form .tech-work-item-dates .has-work-dates {
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-left: 0;
+  column-gap: 8px;
+}
+
+.app-shell .tech-work-item-dates .tech-goal-date-trigger {
+  gap: 4px;
+  padding-inline: 8px;
+}
+
+.app-shell .tech-work-item-dates .tech-goal-date-trigger > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell .tech-work-item-dates .tech-goal-date-trigger > svg {
+  width: 15px;
+  flex-shrink: 0;
+}
+
+.app-shell .tech-work-item-status {
+  padding: 10px 0;
+  border-top: 1px solid var(--goal-create-border);
+}
+
+@media (max-width: 760px) {
+  .app-shell .tech-goal-form-page .tech-goal-create-main .tech-work-item-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-shell .tech-goal-form-page .tech-work-item-form .tech-work-item-dates .has-work-dates {
+    width: calc(100% - var(--goal-step-content-offset));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-left: var(--goal-step-content-offset);
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-creating .tech-work-item-dates .has-work-dates > .tech-goal-date-field {
+    grid-column: auto;
+  }
+
+  .app-shell .has-work-dates .tech-goal-date-field:first-child .tech-goal-calendar-popover {
+    right: auto;
+    left: 0;
+  }
+}
+
+/* Work item creation and editing share one form layout. */
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-create-main {
+  --work-dialog-inset: clamp(16px, 3vw, 24px);
+  width: min(100%, 520px);
+  height: auto;
+  min-height: 0;
+  max-height: calc(100dvh - 36px);
+  padding: 0 var(--work-dialog-inset);
+  scroll-padding-block: 78px 74px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-create-main:focus {
+  outline: none;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-create-header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  margin: 0 calc(-1 * var(--work-dialog-inset));
+  padding: 14px 60px 14px var(--work-dialog-inset);
+  border-bottom: 1px solid var(--goal-create-border);
+  background: var(--goal-create-panel);
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-form-dialog-close {
+  position: absolute;
+  inset: 50% var(--work-dialog-inset) auto auto;
+  width: 34px;
+  height: 34px;
+  min-height: 0;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-create-header h1 {
+  font-size: 20px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-create-header .tech-goal-create-heading-mark {
+  width: 40px;
+  height: 40px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-create-main .tech-work-item-form {
+  display: block;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-form-step {
+  --goal-step-content-offset: 0px;
+  padding: 0;
+  border: 0;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-name-step {
+  margin-block: 16px 14px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-form-step-heading {
+  margin-bottom: 7px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-form-step-heading h2 {
+  font-size: 14px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-form-step-heading > div {
+  display: flex;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-work-item-form .tech-work-item-dates .has-work-dates {
+  gap: 6px 12px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-name-field > input {
+  height: 44px;
+  padding-inline: 12px;
+  font-size: 14px;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-date-trigger {
+  height: 42px;
+  min-height: 42px;
+  padding-inline: 10px;
+}
+
+/* Place an open calendar in its own row so it fits inside the scrollable form. */
+.app-shell .is-compact-work-dialog .has-work-dates :is(.tech-goal-date-field, .tech-goal-date-picker) {
+  display: contents;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .has-work-dates .tech-goal-date-field > span {
+  grid-row: 1;
+  min-height: 0;
+  margin: 0;
+}
+
+.app-shell .is-compact-work-dialog .has-work-dates .tech-goal-date-trigger {
+  grid-row: 2;
+}
+
+.app-shell .is-compact-work-dialog .has-work-dates .tech-goal-calendar-popover {
+  position: static;
+  z-index: auto;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  width: min(100%, 290px);
+  margin-top: 4px;
+  box-shadow: none;
+}
+
+.app-shell .is-compact-work-dialog .tech-goal-calendar-days button {
+  min-height: 0;
+  height: 30px;
+  aspect-ratio: auto;
+}
+
+.app-shell .is-compact-work-dialog .has-work-dates .tech-goal-date-field:last-child .tech-goal-calendar-popover {
+  justify-self: end;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-contract-step {
+  margin-block: 14px;
+  border: 1px solid var(--goal-create-border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--goal-create-panel) 78%, var(--goal-create-subtle));
+}
+
+.app-shell .is-compact-work-dialog .tech-work-details-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  color: var(--goal-create-text);
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+}
+
+.app-shell .is-compact-work-dialog .tech-work-details-toggle:hover {
+  background: var(--workspace-hover);
+}
+
+.app-shell .is-compact-work-dialog .tech-work-details-toggle :is(small, svg) {
+  color: var(--goal-create-muted);
+}
+
+.app-shell .is-compact-work-dialog .tech-work-details-toggle small {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.app-shell .is-compact-work-dialog .tech-work-details-toggle svg {
+  margin-inline-start: auto;
+}
+
+.app-shell .is-compact-work-dialog .tech-work-details-toggle[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-contract-grid {
+  width: auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 0 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--goal-create-border);
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-contract-grid[hidden] {
+  display: none;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-contract-grid textarea {
+  min-height: 42px;
+  max-height: 144px;
+  padding: 10px 11px;
+  font-size: 13px;
+  line-height: 20px;
+  border-color: var(--goal-create-border);
+  background: var(--goal-create-panel);
+  color: var(--goal-create-text);
+  resize: vertical;
+}
+
+@supports (field-sizing: content) {
+  .app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-contract-grid textarea {
+    field-sizing: content;
+    resize: none;
+  }
+}
+
+.app-shell .tech-goal-form-page.is-compact-work-dialog .tech-goal-contract-grid .tech-goal-field > span {
+  margin-bottom: 0;
+  font-size: 13px;
+  color: var(--goal-create-text);
+}
+
+.app-shell .is-compact-work-dialog .tech-goal-contract-grid .tech-goal-field small {
+  margin-left: auto;
+  color: var(--goal-create-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-contract-grid textarea:focus {
+  border-color: var(--accent);
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-create-actions {
+  position: sticky;
+  z-index: 3;
+  bottom: 0;
+  margin-inline: calc(-1 * var(--work-dialog-inset));
+  padding: 12px var(--work-dialog-inset);
+  background: var(--goal-create-panel);
+  box-shadow: none;
+}
+
+.app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog :is(.tech-goal-primary-action, .tech-goal-secondary-action) {
+  width: auto;
+  min-width: 0;
+  min-height: 40px;
+  padding-inline: 16px;
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-create-main {
+    max-height: calc(100dvh - 16px);
+  }
+
+  .app-shell .tech-goal-form-page.is-dialog.is-compact-work-dialog .tech-goal-create-actions {
+    display: flex;
+  }
+}
+
+.app-shell .is-compact-work-dialog .tech-work-item-status {
+  margin-top: 14px;
+  padding: 12px 0 0;
+}
+
+.app-shell .tech-goal-form-page.is-compact-work-dialog .tech-goal-status-section {
+  max-width: none;
+  margin-bottom: 0;
+}
+
+.app-shell .tech-goal-form-page.is-compact-work-dialog .tech-goal-status-control {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--goal-create-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--goal-create-panel) 84%, var(--goal-create-subtle));
+}
+
+/* Shared surfaces for the work follow-up flow, including dialogs portaled to the body. */
+.work-dialog {
+  --work-dialog-inset: clamp(16px, 3vw, 24px);
+  --work-dialog-panel: var(--workspace-panel, var(--surface));
+  --work-dialog-text: var(--workspace-text, var(--text));
+  --work-dialog-muted: var(--workspace-secondary, var(--muted));
+  --work-dialog-border: var(--workspace-border, var(--line));
+  --work-dialog-accent: var(--workspace-accent, var(--purple));
+  display: flex;
+  width: min(var(--work-dialog-width, 520px), calc(100vw - 16px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  padding: 0;
+  color: var(--work-dialog-text);
+  border: 1px solid color-mix(in srgb, var(--work-dialog-accent) 16%, var(--work-dialog-border));
+  border-radius: 20px;
+  background: var(--work-dialog-panel);
+  box-shadow: 0 26px 78px rgb(17 24 39 / 28%);
+}
+
+.work-dialog-header {
+  display: flex;
+  min-width: 0;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px var(--work-dialog-inset);
+  border-bottom: 1px solid var(--work-dialog-border);
+}
+
+.work-dialog-mark,
+.work-dialog .work-dialog-icon-button {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--work-dialog-accent);
+  background: color-mix(in srgb, var(--work-dialog-accent) 10%, var(--work-dialog-panel));
+}
+
+.work-dialog .work-dialog-icon-button {
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  color: var(--work-dialog-muted);
+  border: 1px solid var(--work-dialog-border);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--work-dialog-accent) 5%, var(--work-dialog-panel));
+  opacity: 1;
+}
+
+.work-dialog :is(.work-dialog-icon-button, .work-dialog-actions button):hover:not(:disabled) {
+  filter: brightness(1.06);
+  border-color: color-mix(in srgb, var(--work-dialog-accent) 35%, var(--work-dialog-border));
+}
+
+.work-dialog :is(.work-dialog-icon-button, .work-dialog-actions button):focus-visible {
+  outline: 2px solid var(--work-dialog-accent);
+  outline-offset: 2px;
+}
+
+.work-dialog-close {
+  margin-inline-start: auto;
+}
+
+.work-dialog-heading {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.work-dialog-heading h2 {
+  margin: 0;
+  color: var(--work-dialog-text);
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.work-dialog-heading p {
+  margin: 3px 0 0;
+  color: var(--work-dialog-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.plan-mode-dialog .work-dialog-heading p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.work-dialog-body {
+  padding: 16px var(--work-dialog-inset);
+}
+
+.work-dialog > :is(.work-dialog-body, .work-dialog-scroll) {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.work-dialog-body > p {
+  color: var(--work-dialog-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.work-dialog-actions {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px var(--work-dialog-inset);
+  border-top: 1px solid var(--work-dialog-border);
+}
+
+.work-dialog .work-dialog-actions button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border: 1px solid var(--work-dialog-border);
+  border-radius: 8px;
+  color: var(--work-dialog-muted);
+  font-size: 13px;
+  font-weight: 680;
+  text-align: center;
+}
+
+.work-dialog .work-dialog-actions .work-dialog-primary {
+  color: #fff;
+  border-color: var(--work-dialog-accent);
+  background: var(--work-dialog-accent);
+}
+
+.work-dialog .work-dialog-actions button:disabled,
+.work-dialog .work-dialog-icon-button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.goal-plan-draft-dialog.work-dialog {
+  --work-dialog-width: 800px;
+  --accent: var(--work-dialog-accent);
+  --tech-surface: var(--work-dialog-panel);
+  --tech-ink: var(--work-dialog-text);
+  --tech-muted: var(--work-dialog-muted);
+  --tech-border: var(--work-dialog-border);
+  --tech-subtle: var(--surface-soft);
+}
+
+@media (max-width: 720px) {
+  .work-dialog {
+    max-height: calc(100dvh - 16px);
+    border-radius: 16px;
+  }
+
+  .work-dialog-heading h2 {
+    font-size: 18px;
+  }
+
+  .work-dialog .work-dialog-actions button {
+    padding-inline: 12px;
+  }
+}
